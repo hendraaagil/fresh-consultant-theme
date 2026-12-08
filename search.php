@@ -13,20 +13,30 @@ $fc_total   = (int) $wp_query->max_num_pages;
 ?>
 <div class="section">
 	<div class="container">
-		<h1>Hasil pencarian untuk "<?php echo esc_html( get_search_query( false ) ); ?>"</h1>
-		<p><?php echo (int) $wp_query->found_posts; ?> hasil ditemukan</p>
+		<h1>
+			<?php
+			/* translators: %s: search query. */
+			printf( esc_html__( 'Hasil pencarian untuk "%s"', 'fresh-consultant-theme' ), esc_html( get_search_query( false ) ) );
+			?>
+		</h1>
+		<p>
+			<?php
+			/* translators: %d: number of results. */
+			printf( esc_html( _n( '%d hasil ditemukan', '%d hasil ditemukan', (int) $wp_query->found_posts, 'fresh-consultant-theme' ) ), (int) $wp_query->found_posts );
+			?>
+		</p>
 
 		<?php if ( ! have_posts() ) : ?>
 			<div class="search-group">
-				<p>Tidak ada hasil yang cocok. Coba kata kunci lain.</p>
+				<p><?php esc_html_e( 'Tidak ada hasil yang cocok. Coba kata kunci lain.', 'fresh-consultant-theme' ); ?></p>
 				<?php get_search_form(); ?>
-				<p><a href="<?php echo esc_url( get_post_type_archive_link( 'pelatihan' ) ); ?>">Lihat semua pelatihan</a></p>
+				<p><a href="<?php echo esc_url( get_post_type_archive_link( 'pelatihan' ) ); ?>"><?php esc_html_e( 'Lihat semua pelatihan', 'fresh-consultant-theme' ); ?></a></p>
 			</div>
 		<?php endif; ?>
 
 		<?php if ( in_array( 'pelatihan', $fc_types, true ) ) : ?>
 			<section class="search-group">
-				<h2 class="section__title">Pelatihan</h2>
+				<h2 class="section__title"><?php esc_html_e( 'Pelatihan', 'fresh-consultant-theme' ); ?></h2>
 				<div class="card-grid">
 					<?php
 					while ( have_posts() ) :
@@ -43,7 +53,7 @@ $fc_total   = (int) $wp_query->max_num_pages;
 
 		<?php if ( array_diff( $fc_types, array( 'pelatihan' ) ) ) : ?>
 			<section class="search-group">
-				<h2 class="section__title">Halaman &amp; Artikel</h2>
+				<h2 class="section__title"><?php esc_html_e( 'Halaman & Artikel', 'fresh-consultant-theme' ); ?></h2>
 				<ul class="search-result">
 					<?php
 					while ( have_posts() ) :
@@ -73,12 +83,12 @@ $fc_total   = (int) $wp_query->max_num_pages;
 			// Five numbers around the current page.
 			$fc_first = max( 1, min( $fc_current - 2, $fc_total - 4 ) );
 			?>
-			<nav class="pagination" aria-label="Halaman hasil pencarian">
-				<?php $fc_arrow( $fc_current - 1, 'prev', 'chevron-left', 'Halaman sebelumnya' ); ?>
+			<nav class="pagination" aria-label="<?php esc_attr_e( 'Halaman hasil pencarian', 'fresh-consultant-theme' ); ?>">
+				<?php $fc_arrow( $fc_current - 1, 'prev', 'chevron-left', __( 'Halaman sebelumnya', 'fresh-consultant-theme' ) ); ?>
 				<?php for ( $fc_page = $fc_first; $fc_page <= min( $fc_total, $fc_first + 4 ); $fc_page++ ) : ?>
 					<a class="pagination__link" href="<?php echo esc_url( get_pagenum_link( $fc_page, false ) ); ?>"<?php echo $fc_page === $fc_current ? ' aria-current="page"' : ''; ?>><?php echo (int) $fc_page; ?></a>
 				<?php endfor; ?>
-				<?php $fc_arrow( $fc_current + 1, 'next', 'chevron-right', 'Halaman berikutnya' ); ?>
+				<?php $fc_arrow( $fc_current + 1, 'next', 'chevron-right', __( 'Halaman berikutnya', 'fresh-consultant-theme' ) ); ?>
 			</nav>
 		<?php endif; ?>
 	</div>

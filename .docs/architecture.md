@@ -127,6 +127,7 @@ fresh-consultant-theme/
 ├── page-kontak.php          Design 1.3 (auto-used for page slug `kontak`)
 ├── template-parts/
 │   └── card-pelatihan.php   Training card (list, related)
+├── languages/               Translation template (§7.6)
 └── assets/
     ├── css/
     │   ├── base.css             Tokens, reset, container, btn, icon, section, prose, reduced motion
@@ -274,6 +275,20 @@ Nama Lengkap\*, Nama Perusahaan\*, Email\*, No Hp\*, Judul Pelatihan\* (prefille
 
 Nonce (`fc_submit`), honeypot field, `sanitize_*` per type, server-side re-validation, `esc_*` on all output.
 JS submits via `fetch` to `admin-ajax.php`; without JS the form posts to `admin-post.php` and redirects back with a status flag.
+
+### 7.6 Translations
+
+Source strings are Indonesian and the site is Indonesian-only; they are wrapped in WordPress i18n functions with the
+`fresh-consultant-theme` text domain, so another language can be added without touching code: put `<locale>.po` / `.mo`
+(e.g. `en_US.mo`, no domain prefix) in `languages/`, next to the `.pot`. Demo
+content (`inc/seed.php`), slugs, meta keys and form option values are data and are not translated.
+
+`assets/js/main.js` holds no UI text: global strings come from `fcData.i18n`, per-field messages and step captions from
+`data-messages` / `data-caption` printed by PHP. After changing a string, regenerate the template:
+
+```bash
+npx wp-env run cli --env-cwd=wp-content/themes/fresh-consultant-theme wp i18n make-pot . languages/fresh-consultant-theme.pot --exclude=node_modules,.docs,.design,.claude
+```
 
 ---
 

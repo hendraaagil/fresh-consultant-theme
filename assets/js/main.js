@@ -1,6 +1,6 @@
 /**
  * Fresh Consultant — all front-end interactivity, grouped by BEM block.
- * Loaded with `defer`; `fcData.ajaxUrl` is provided by wp_localize_script().
+ * Loaded with `defer`; `fcData` (ajaxUrl, i18n) is provided by wp_localize_script().
  */
 (() => {
   'use strict';
@@ -206,7 +206,7 @@
         invalid.forEach((field) => setError(field, data.errors[field.name]));
         if (invalid.length) focusField(invalid[0]);
       } catch {
-        setStatus(form.dataset.error);
+        setStatus(fcData.i18n.network);
       } finally {
         pending = false;
         button?.classList.remove('btn--loading');
@@ -284,7 +284,7 @@
   const render = () => {
     steps.forEach((step, i) => { step.hidden = i !== current; });
     bars.forEach((bar, i) => bar.classList.toggle('register__bar--filled', i <= current));
-    count.textContent = `Langkah ${current + 1} dari ${steps.length}`;
+    count.textContent = fcData.i18n.stepCount.replace('%1$d', current + 1).replace('%2$d', steps.length);
     name.textContent = steps[current].dataset.caption;
     prev.hidden = current === 0;
     next.hidden = current === last;

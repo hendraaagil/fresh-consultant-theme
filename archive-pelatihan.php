@@ -10,35 +10,35 @@ $fc_archive = get_post_type_archive_link( 'pelatihan' );
 
 // name => [ chip label, options (value => label) ].
 $fc_selects = array(
-	'kategori'    => array( 'Kategori', array() ),
-	'metode'      => array( 'Metode', array() ),
+	'kategori'    => array( __( 'Kategori', 'fresh-consultant-theme' ), array() ),
+	'metode'      => array( __( 'Metode', 'fresh-consultant-theme' ), array() ),
 	'sertifikasi' => array(
-		'Sertifikasi',
+		__( 'Sertifikasi', 'fresh-consultant-theme' ),
 		array(
-			''                => 'Semua',
-			'sertifikasi'     => 'Sertifikasi',
-			'non-sertifikasi' => 'Non Sertifikasi',
+			''                => _x( 'Semua', 'filter option', 'fresh-consultant-theme' ),
+			'sertifikasi'     => __( 'Sertifikasi', 'fresh-consultant-theme' ),
+			'non-sertifikasi' => __( 'Non Sertifikasi', 'fresh-consultant-theme' ),
 		),
 	),
-	'lokasi'      => array( 'Lokasi', array() ),
+	'lokasi'      => array( __( 'Lokasi', 'fresh-consultant-theme' ), array() ),
 	'urutkan'     => array(
-		'Urutkan',
+		__( 'Urutkan', 'fresh-consultant-theme' ),
 		array(
-			''        => 'Terbaru',
-			'tanggal' => 'Tanggal terdekat',
-			'judul'   => 'Judul A–Z',
+			''        => _x( 'Terbaru', 'sort option', 'fresh-consultant-theme' ),
+			'tanggal' => __( 'Tanggal terdekat', 'fresh-consultant-theme' ),
+			'judul'   => __( 'Judul A–Z', 'fresh-consultant-theme' ),
 		),
 	),
 );
 foreach ( array( 'kategori', 'metode', 'lokasi' ) as $fc_name ) {
 	$fc_terms                  = get_terms( array( 'taxonomy' => "{$fc_name}_pelatihan" ) );
-	$fc_selects[ $fc_name ][1] = array( '' => 'Semua' ) + ( is_array( $fc_terms ) ? wp_list_pluck( $fc_terms, 'name', 'slug' ) : array() );
+	$fc_selects[ $fc_name ][1] = array( '' => _x( 'Semua', 'filter option', 'fresh-consultant-theme' ) ) + ( is_array( $fc_terms ) ? wp_list_pluck( $fc_terms, 'name', 'slug' ) : array() );
 }
 
 // anchor => [ title, is sertifikasi, page param, modifier ].
 $fc_sections = array(
-	'sertifikasi'     => array( 'Sertifikasi', true, 'hal_s', 'section--surface' ),
-	'non-sertifikasi' => array( 'Non Sertifikasi', false, 'hal_n', 'section--tint' ),
+	'sertifikasi'     => array( __( 'Sertifikasi', 'fresh-consultant-theme' ), true, 'hal_s', 'section--surface' ),
+	'non-sertifikasi' => array( __( 'Non Sertifikasi', 'fresh-consultant-theme' ), false, 'hal_n', 'section--tint' ),
 );
 if ( isset( $fc_sections[ $fc_filters['sertifikasi'] ] ) ) {
 	$fc_sections = array( $fc_filters['sertifikasi'] => $fc_sections[ $fc_filters['sertifikasi'] ] );
@@ -58,8 +58,8 @@ get_header();
 <div class="page-hero">
 	<img class="page-hero__img" src="<?php echo esc_url( fc_img( 'hero-pelatihan.jpg' ) ); ?>" width="2880" height="1300" alt="" fetchpriority="high">
 	<div class="container">
-		<p class="page-hero__eyebrow">Program Pelatihan</p>
-		<h1 class="page-hero__title">Kembangkan Kompetensi, Siapkan Diri untuk Tantangan Profesional</h1>
+		<p class="page-hero__eyebrow"><?php esc_html_e( 'Program Pelatihan', 'fresh-consultant-theme' ); ?></p>
+		<h1 class="page-hero__title"><?php esc_html_e( 'Kembangkan Kompetensi, Siapkan Diri untuk Tantangan Profesional', 'fresh-consultant-theme' ); ?></h1>
 	</div>
 </div>
 
@@ -67,9 +67,9 @@ get_header();
 	<form class="filter-bar__form container" role="search" method="get" action="<?php echo esc_url( $fc_archive ); ?>">
 		<div class="filter-bar__search">
 			<?php echo fc_icon( 'search', 'filter-bar__search-icon' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
-			<input class="filter-bar__input" type="search" name="q" value="<?php echo esc_attr( $fc_filters['q'] ); ?>" placeholder="Cari pelatihan atau kompetensi..." aria-label="Cari pelatihan atau kompetensi">
+			<input class="filter-bar__input" type="search" name="q" value="<?php echo esc_attr( $fc_filters['q'] ); ?>" placeholder="<?php esc_attr_e( 'Cari pelatihan atau kompetensi...', 'fresh-consultant-theme' ); ?>" aria-label="<?php esc_attr_e( 'Cari pelatihan atau kompetensi', 'fresh-consultant-theme' ); ?>">
 		</div>
-		<button class="btn btn--primary filter-bar__submit" type="submit">Cari Pelatihan</button>
+		<button class="btn btn--primary filter-bar__submit" type="submit"><?php esc_html_e( 'Cari Pelatihan', 'fresh-consultant-theme' ); ?></button>
 		<div class="filter-bar__chips">
 			<?php foreach ( $fc_selects as $fc_name => [ $fc_label, $fc_options ] ) : ?>
 				<?php $fc_value = isset( $fc_options[ $fc_filters[ $fc_name ] ] ) ? $fc_filters[ $fc_name ] : ''; ?>
@@ -115,7 +115,7 @@ get_header();
 					?>
 				</div>
 			<?php else : ?>
-				<p>Belum ada pelatihan yang sesuai filter. <a href="<?php echo esc_url( $fc_archive ); ?>">Reset filter</a></p>
+				<p><?php esc_html_e( 'Belum ada pelatihan yang sesuai filter.', 'fresh-consultant-theme' ); ?> <a href="<?php echo esc_url( $fc_archive ); ?>"><?php esc_html_e( 'Reset filter', 'fresh-consultant-theme' ); ?></a></p>
 			<?php endif; ?>
 
 			<?php if ( $fc_total > 1 ) : ?>
@@ -123,8 +123,8 @@ get_header();
 				// Five numbers around the current page.
 				$fc_first = max( 1, min( $fc_current - 2, $fc_total - 4 ) );
 				$fc_arrows = array(
-					'prev' => array( $fc_current - 1, 'chevron-left', 'Halaman sebelumnya' ),
-					'next' => array( $fc_current + 1, 'chevron-right', 'Halaman berikutnya' ),
+					'prev' => array( $fc_current - 1, 'chevron-left', __( 'Halaman sebelumnya', 'fresh-consultant-theme' ) ),
+					'next' => array( $fc_current + 1, 'chevron-right', __( 'Halaman berikutnya', 'fresh-consultant-theme' ) ),
 				);
 				$fc_arrow  = static function ( $key ) use ( $fc_arrows, $fc_total, $fc_url ) {
 					[ $page, $icon, $label ] = $fc_arrows[ $key ];
@@ -135,7 +135,8 @@ get_header();
 					printf( '<a class="pagination__link pagination__link--arrow" href="%s" rel="%s" aria-label="%s">%s</a>', esc_url( $fc_url( $page ) ), esc_attr( $key ), esc_attr( $label ), fc_icon( $icon ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 				};
 				?>
-				<nav class="pagination" aria-label="<?php echo esc_attr( 'Halaman ' . $fc_title ); ?>">
+				<?php /* translators: %s: section title. */ ?>
+				<nav class="pagination" aria-label="<?php echo esc_attr( sprintf( __( 'Halaman %s', 'fresh-consultant-theme' ), $fc_title ) ); ?>">
 					<?php $fc_arrow( 'prev' ); ?>
 					<?php for ( $fc_page = $fc_first; $fc_page <= min( $fc_total, $fc_first + 4 ); $fc_page++ ) : ?>
 						<a class="pagination__link" href="<?php echo esc_url( $fc_url( $fc_page ) ); ?>"<?php echo $fc_page === $fc_current ? ' aria-current="page"' : ''; ?>><?php echo (int) $fc_page; ?></a>

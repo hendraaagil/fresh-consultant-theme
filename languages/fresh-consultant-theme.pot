@@ -1,0 +1,825 @@
+# Copyright (C) 2026 Hendra Agil
+# This file is distributed under the GNU General Public License v2 or later.
+msgid ""
+msgstr ""
+"Content-Transfer-Encoding: 8bit\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"MIME-Version: 1.0\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"POT-Creation-Date: 2026-12-08T12:11:57+00:00\n"
+"Project-Id-Version: Fresh Consultant 1.0.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/theme/fresh-consultant-theme\n"
+"X-Domain: fresh-consultant-theme\n"
+"X-Generator: WP-CLI 3.0.1\n"
+
+#. Theme Name of the theme
+#: style.css:2
+msgid "Fresh Consultant"
+msgstr ""
+
+#. Description of the theme
+#: style.css:4
+msgid "Classic theme for PT Fresh Galang Mandiri / Fresh Consultant."
+msgstr ""
+
+#. Author of the theme
+#: style.css:3
+msgid "Hendra Agil"
+msgstr ""
+
+#: 404.php:13
+#: index.php:29
+msgid "Halaman tidak ditemukan"
+msgstr ""
+
+#: 404.php:14
+msgid "Alamat yang Anda buka tidak tersedia atau sudah dipindahkan."
+msgstr ""
+
+#: 404.php:17
+msgid "Kembali ke Beranda"
+msgstr ""
+
+#: 404.php:18
+#: inc/pelatihan.php:21
+#: inc/pelatihan.php:22
+msgid "Lihat Pelatihan"
+msgstr ""
+
+#: archive-pelatihan.php:13
+#: inc/pelatihan.php:42
+msgid "Kategori"
+msgstr ""
+
+#: archive-pelatihan.php:14
+#: inc/forms.php:80
+#: inc/pelatihan.php:43
+msgid "Metode"
+msgstr ""
+
+#: archive-pelatihan.php:16
+#: archive-pelatihan.php:19
+#: archive-pelatihan.php:40
+msgid "Sertifikasi"
+msgstr ""
+
+#: archive-pelatihan.php:18
+#: archive-pelatihan.php:35
+msgctxt "filter option"
+msgid "Semua"
+msgstr ""
+
+#: archive-pelatihan.php:20
+#: archive-pelatihan.php:41
+msgid "Non Sertifikasi"
+msgstr ""
+
+#: archive-pelatihan.php:23
+#: inc/forms.php:81
+#: inc/pelatihan.php:44
+msgid "Lokasi"
+msgstr ""
+
+#: archive-pelatihan.php:25
+msgid "Urutkan"
+msgstr ""
+
+#: archive-pelatihan.php:27
+msgctxt "sort option"
+msgid "Terbaru"
+msgstr ""
+
+#: archive-pelatihan.php:28
+msgid "Tanggal terdekat"
+msgstr ""
+
+#: archive-pelatihan.php:29
+msgid "Judul A–Z"
+msgstr ""
+
+#: archive-pelatihan.php:61
+msgid "Program Pelatihan"
+msgstr ""
+
+#: archive-pelatihan.php:62
+msgid "Kembangkan Kompetensi, Siapkan Diri untuk Tantangan Profesional"
+msgstr ""
+
+#: archive-pelatihan.php:70
+#: header.php:53
+msgid "Cari pelatihan atau kompetensi..."
+msgstr ""
+
+#: archive-pelatihan.php:70
+#: header.php:53
+msgid "Cari pelatihan atau kompetensi"
+msgstr ""
+
+#: archive-pelatihan.php:72
+#: inc/pelatihan.php:23
+msgid "Cari Pelatihan"
+msgstr ""
+
+#: archive-pelatihan.php:118
+msgid "Belum ada pelatihan yang sesuai filter."
+msgstr ""
+
+#: archive-pelatihan.php:118
+msgid "Reset filter"
+msgstr ""
+
+#: archive-pelatihan.php:126
+#: search.php:87
+msgid "Halaman sebelumnya"
+msgstr ""
+
+#: archive-pelatihan.php:127
+#: search.php:91
+msgid "Halaman berikutnya"
+msgstr ""
+
+#. translators: %s: section title.
+#: archive-pelatihan.php:139
+#, php-format
+msgid "Halaman %s"
+msgstr ""
+
+#: footer.php:29
+msgid "Terdaftar di"
+msgstr ""
+
+#: footer.php:35
+msgid "Tersertifikasi"
+msgstr ""
+
+#: footer.php:45
+msgid "Navigasi"
+msgstr ""
+
+#: footer.php:61
+msgid "Butuh bantuan?"
+msgstr ""
+
+#: footer.php:66
+msgctxt "footer phone title"
+msgid "Kontak"
+msgstr ""
+
+#: footer.php:72
+#: inc/forms.php:45
+#: inc/forms.php:78
+msgid "Email"
+msgstr ""
+
+#. translators: %s: current year.
+#: footer.php:82
+#, php-format
+msgid "Copyright %s. PT FRESH GALANG MANDIRI"
+msgstr ""
+
+#: functions.php:24
+msgid "Menu Utama"
+msgstr ""
+
+#: functions.php:25
+msgid "Menu Footer"
+msgstr ""
+
+#: functions.php:147
+msgid "Januari"
+msgstr ""
+
+#: functions.php:148
+msgid "Februari"
+msgstr ""
+
+#: functions.php:149
+msgid "Maret"
+msgstr ""
+
+#: functions.php:150
+msgid "April"
+msgstr ""
+
+#: functions.php:151
+msgid "Mei"
+msgstr ""
+
+#: functions.php:152
+msgid "Juni"
+msgstr ""
+
+#: functions.php:153
+msgid "Juli"
+msgstr ""
+
+#: functions.php:154
+msgid "Agustus"
+msgstr ""
+
+#: functions.php:155
+msgid "September"
+msgstr ""
+
+#: functions.php:156
+msgid "Oktober"
+msgstr ""
+
+#: functions.php:157
+msgid "November"
+msgstr ""
+
+#: functions.php:158
+msgid "Desember"
+msgstr ""
+
+#. translators: %s: menu item title.
+#: functions.php:242
+#, php-format
+msgid "Submenu %s"
+msgstr ""
+
+#: header.php:18
+msgid "Langsung ke konten"
+msgstr ""
+
+#: header.php:25
+msgid "Menu"
+msgstr ""
+
+#: header.php:28
+msgid "Menu utama"
+msgstr ""
+
+#: header.php:41
+#: header.php:47
+msgid "Hubungi Kami"
+msgstr ""
+
+#: header.php:44
+msgid "Cari pelatihan"
+msgstr ""
+
+#: header.php:54
+#: searchform.php:16
+msgctxt "search button"
+msgid "Cari"
+msgstr ""
+
+#: inc/forms.php:43
+#: inc/forms.php:76
+msgid "Nama Lengkap"
+msgstr ""
+
+#: inc/forms.php:43
+#: inc/forms.php:76
+msgid "Masukkan nama lengkap Anda"
+msgstr ""
+
+#: inc/forms.php:44
+#: inc/forms.php:75
+msgid "Nama Perusahaan"
+msgstr ""
+
+#: inc/forms.php:44
+#: inc/forms.php:75
+msgid "Masukkan nama perusahaan"
+msgstr ""
+
+#: inc/forms.php:45
+#: inc/forms.php:78
+msgid "Masukkan email Anda"
+msgstr ""
+
+#: inc/forms.php:46
+msgid "No Hp"
+msgstr ""
+
+#: inc/forms.php:46
+#: inc/forms.php:79
+msgid "Masukkan nomor HP Anda"
+msgstr ""
+
+#: inc/forms.php:47
+#: inc/forms.php:62
+msgid "Judul Pelatihan"
+msgstr ""
+
+#: inc/forms.php:47
+#: inc/forms.php:62
+msgid "Masukkan judul pelatihan"
+msgstr ""
+
+#: inc/forms.php:48
+#: inc/forms.php:84
+msgctxt "form field label"
+msgid "Pesan"
+msgstr ""
+
+#: inc/forms.php:48
+#: inc/forms.php:86
+msgid "Tulis pesan Anda"
+msgstr ""
+
+#: inc/forms.php:57
+msgid "Online"
+msgstr ""
+
+#: inc/forms.php:58
+msgid "Tatap Muka"
+msgstr ""
+
+#: inc/forms.php:59
+msgid "In-House"
+msgstr ""
+
+#: inc/forms.php:64
+msgid "Jumlah Peserta"
+msgstr ""
+
+#: inc/forms.php:66
+msgid "Contoh : 10 Peserta"
+msgstr ""
+
+#: inc/forms.php:77
+msgid "Jabatan"
+msgstr ""
+
+#: inc/forms.php:77
+msgid "Masukkan jabatan Anda"
+msgstr ""
+
+#: inc/forms.php:79
+msgid "No HP"
+msgstr ""
+
+#: inc/forms.php:80
+msgid "Pilih metode"
+msgstr ""
+
+#: inc/forms.php:81
+msgid "Masukkan lokasi pelatihan"
+msgstr ""
+
+#: inc/forms.php:82
+msgid "Rencana Tanggal"
+msgstr ""
+
+#. translators: %s: field label.
+#: inc/forms.php:108
+#, php-format
+msgid "%s wajib diisi."
+msgstr ""
+
+#: inc/forms.php:111
+msgid "Format email tidak valid, contoh: nama@perusahaan.com."
+msgstr ""
+
+#: inc/forms.php:113
+msgid "Nomor HP tidak valid, contoh: 0812 3456 7890."
+msgstr ""
+
+#. translators: %s: field label.
+#: inc/forms.php:116
+#, php-format
+msgid "%s harus berupa angka bulat."
+msgstr ""
+
+#. translators: 1: field label, 2: lowest allowed number.
+#: inc/forms.php:118
+#, php-format
+msgid "%1$s minimal %2$d."
+msgstr ""
+
+#. translators: 1: field label, 2: highest allowed number.
+#: inc/forms.php:120
+#, php-format
+msgid "%1$s maksimal %2$d."
+msgstr ""
+
+#: inc/forms.php:122
+msgid "Tanggal tidak valid."
+msgstr ""
+
+#: inc/forms.php:123
+msgid "Tanggal tidak boleh sebelum hari ini."
+msgstr ""
+
+#. translators: 1: field label, 2: minimum number of characters.
+#: inc/forms.php:127
+#, php-format
+msgid "%1$s minimal %2$d karakter."
+msgstr ""
+
+#. translators: %s: field label.
+#: inc/forms.php:167
+#, php-format
+msgid "%s tidak valid."
+msgstr ""
+
+#. translators: 1: current step, 2: number of steps.
+#: inc/forms.php:248
+#, php-format
+msgid "Langkah %1$d dari %2$d"
+msgstr ""
+
+#: inc/forms.php:254
+msgid "Terima kasih, pendaftaran Anda sudah kami terima. Tim kami akan segera menghubungi Anda."
+msgstr ""
+
+#: inc/forms.php:255
+msgid "Pendaftaran belum terkirim. Periksa kembali isian Anda lalu coba lagi."
+msgstr ""
+
+#: inc/forms.php:256
+msgid "Pendaftaran gagal dikirim. Periksa koneksi internet Anda lalu coba lagi."
+msgstr ""
+
+#: inc/forms.php:257
+msgid "Periksa kembali isian yang ditandai."
+msgstr ""
+
+#: inc/forms.php:258
+msgid "Sesi formulir sudah berakhir. Muat ulang halaman lalu coba lagi."
+msgstr ""
+
+#: inc/forms.php:259
+msgid "Pendaftaran gagal disimpan. Silakan coba lagi."
+msgstr ""
+
+#: inc/forms.php:293
+msgid "Kosongkan kolom ini"
+msgstr ""
+
+#: inc/forms.php:314
+#: inc/forms.php:315
+msgid "Pendaftaran"
+msgstr ""
+
+#: inc/forms.php:316
+msgid "Detail Pendaftaran"
+msgstr ""
+
+#: inc/forms.php:317
+msgid "Cari Pendaftaran"
+msgstr ""
+
+#: inc/forms.php:318
+msgid "Belum ada pendaftaran."
+msgstr ""
+
+#: inc/forms.php:319
+msgid "Tidak ada pendaftaran di tong sampah."
+msgstr ""
+
+#: inc/forms.php:320
+msgid "Semua Pendaftaran"
+msgstr ""
+
+#. translators: %s: form the submission came from.
+#: inc/forms.php:400
+#, php-format
+msgid "Formulir: %s"
+msgstr ""
+
+#: inc/forms.php:400
+msgid "Halaman pelatihan"
+msgstr ""
+
+#: inc/forms.php:400
+msgctxt "form name"
+msgid "Kontak"
+msgstr ""
+
+#. translators: %d: post ID.
+#: inc/forms.php:410
+#, php-format
+msgid "ID Pelatihan: %d"
+msgstr ""
+
+#. translators: 1: site name, 2: registrant and company.
+#: inc/forms.php:435
+#, php-format
+msgid "[%1$s] Pendaftaran baru: %2$s"
+msgstr ""
+
+#: inc/pelatihan.php:15
+#: inc/pelatihan.php:16
+#: search.php:39
+msgid "Pelatihan"
+msgstr ""
+
+#: inc/pelatihan.php:17
+msgid "Tambah Baru"
+msgstr ""
+
+#: inc/pelatihan.php:18
+msgid "Tambah Pelatihan Baru"
+msgstr ""
+
+#: inc/pelatihan.php:19
+msgid "Sunting Pelatihan"
+msgstr ""
+
+#: inc/pelatihan.php:20
+msgid "Pelatihan Baru"
+msgstr ""
+
+#: inc/pelatihan.php:24
+msgid "Pelatihan tidak ditemukan."
+msgstr ""
+
+#: inc/pelatihan.php:25
+msgid "Tidak ada pelatihan di tong sampah."
+msgstr ""
+
+#: inc/pelatihan.php:26
+msgid "Semua Pelatihan"
+msgstr ""
+
+#: inc/pelatihan.php:27
+msgid "Arsip Pelatihan"
+msgstr ""
+
+#: inc/pelatihan.php:28
+msgid "Gambar Pelatihan"
+msgstr ""
+
+#: inc/pelatihan.php:29
+msgid "Atur gambar pelatihan"
+msgstr ""
+
+#: inc/pelatihan.php:30
+msgid "Hapus gambar pelatihan"
+msgstr ""
+
+#. translators: %s: taxonomy name.
+#: inc/pelatihan.php:55
+#, php-format
+msgid "Cari %s"
+msgstr ""
+
+#. translators: %s: taxonomy name.
+#: inc/pelatihan.php:57
+#, php-format
+msgid "Semua %s"
+msgstr ""
+
+#. translators: %s: taxonomy name.
+#: inc/pelatihan.php:59
+#, php-format
+msgid "Induk %s"
+msgstr ""
+
+#. translators: %s: taxonomy name.
+#: inc/pelatihan.php:61
+#, php-format
+msgid "Sunting %s"
+msgstr ""
+
+#. translators: %s: taxonomy name.
+#: inc/pelatihan.php:63
+#, php-format
+msgid "Perbarui %s"
+msgstr ""
+
+#. translators: %s: taxonomy name.
+#: inc/pelatihan.php:65
+#, php-format
+msgid "Tambah %s Baru"
+msgstr ""
+
+#. translators: %s: taxonomy name.
+#: inc/pelatihan.php:67
+#, php-format
+msgid "Nama %s Baru"
+msgstr ""
+
+#. translators: %s: taxonomy name.
+#: inc/pelatihan.php:69
+#, php-format
+msgid "%s tidak ditemukan."
+msgstr ""
+
+#: inc/pelatihan.php:83
+msgid "Satu butir per baris."
+msgstr ""
+
+#: inc/pelatihan.php:85
+msgid "Pelatihan bersertifikasi"
+msgstr ""
+
+#: inc/pelatihan.php:86
+msgid "Tanggal mulai"
+msgstr ""
+
+#: inc/pelatihan.php:87
+msgid "Tanggal selesai"
+msgstr ""
+
+#: inc/pelatihan.php:88
+msgid "Catatan sertifikat"
+msgstr ""
+
+#: inc/pelatihan.php:89
+msgid "Modul yang dipelajari"
+msgstr ""
+
+#: inc/pelatihan.php:89
+msgid "Satu modul per baris. Baris yang diawali \"# \" membuka kelompok baru, contoh: # Kelompok Dasar"
+msgstr ""
+
+#: inc/pelatihan.php:90
+msgid "Persyaratan peserta"
+msgstr ""
+
+#: inc/pelatihan.php:91
+#: single-pelatihan.php:26
+#: single-pelatihan.php:37
+msgid "Fasilitas"
+msgstr ""
+
+#: inc/pelatihan.php:92
+msgid "Training method"
+msgstr ""
+
+#: inc/pelatihan.php:93
+msgid "Jadwal tersedia"
+msgstr ""
+
+#: inc/pelatihan.php:93
+msgid "Satu jadwal per baris dengan format: Tanggal | Tempat | Kota"
+msgstr ""
+
+#: inc/pelatihan.php:98
+msgid "Detail Pelatihan"
+msgstr ""
+
+#: inc/pelatihan.php:180
+msgid "Modul"
+msgstr ""
+
+#: index.php:30
+msgid "Konten yang Anda cari belum tersedia."
+msgstr ""
+
+#: page-kontak.php:14
+msgid "Informasi Pelatihan"
+msgstr ""
+
+#: page-kontak.php:14
+msgid "Kebutuhan Pelatihan"
+msgstr ""
+
+#: page-kontak.php:15
+msgid "Kontak Person"
+msgstr ""
+
+#: page-kontak.php:15
+msgid "Data Kontak"
+msgstr ""
+
+#: page-kontak.php:16
+msgid "Detail Kebutuhan"
+msgstr ""
+
+#: page-kontak.php:16
+msgid "Detail & Kirim"
+msgstr ""
+
+#: page-kontak.php:23
+msgid "Pendaftaran Pelatihan"
+msgstr ""
+
+#: page-kontak.php:24
+msgid "Lengkapi data secara bertahap"
+msgstr ""
+
+#: page-kontak.php:28
+msgid "Daftarkan kebutuhan pelatihan Anda"
+msgstr ""
+
+#: page-kontak.php:61
+msgid "Kembali"
+msgstr ""
+
+#: page-kontak.php:63
+msgid "Selanjutnya"
+msgstr ""
+
+#: page-kontak.php:66
+msgid "Kirim Pendaftaran"
+msgstr ""
+
+#: page-kontak.php:70
+msgid "Kembali ke Pelatihan"
+msgstr ""
+
+#. translators: %s: search query.
+#: search.php:19
+#, php-format
+msgid "Hasil pencarian untuk \"%s\""
+msgstr ""
+
+#. translators: %d: number of results.
+#: search.php:25
+#, php-format
+msgid "%d hasil ditemukan"
+msgid_plural "%d hasil ditemukan"
+msgstr[0] ""
+msgstr[1] ""
+
+#: search.php:31
+msgid "Tidak ada hasil yang cocok. Coba kata kunci lain."
+msgstr ""
+
+#: search.php:33
+msgid "Lihat semua pelatihan"
+msgstr ""
+
+#: search.php:56
+msgid "Halaman & Artikel"
+msgstr ""
+
+#: search.php:86
+msgid "Halaman hasil pencarian"
+msgstr ""
+
+#: searchform.php:11
+msgid "Cari di situs"
+msgstr ""
+
+#: searchform.php:14
+msgid "Ketik kata kunci..."
+msgstr ""
+
+#: single-pelatihan.php:25
+msgid "Persyaratan Peserta"
+msgstr ""
+
+#: single-pelatihan.php:27
+#: single-pelatihan.php:38
+msgid "Training Method"
+msgstr ""
+
+#: single-pelatihan.php:34
+msgid "Overview"
+msgstr ""
+
+#: single-pelatihan.php:35
+msgid "Kurikulum"
+msgstr ""
+
+#: single-pelatihan.php:36
+msgid "Persyaratan"
+msgstr ""
+
+#: single-pelatihan.php:39
+msgid "Jadwal"
+msgstr ""
+
+#: single-pelatihan.php:53
+#: single-pelatihan.php:167
+msgid "Daftar Pelatihan Sekarang"
+msgstr ""
+
+#: single-pelatihan.php:74
+msgid "Bagian halaman"
+msgstr ""
+
+#: single-pelatihan.php:90
+msgid "Tentang Pelatihan"
+msgstr ""
+
+#: single-pelatihan.php:97
+msgid "Modul yang Dipelajari"
+msgstr ""
+
+#: single-pelatihan.php:135
+msgid "Jadwal Pelatihan Tersedia"
+msgstr ""
+
+#: single-pelatihan.php:140
+#: single-pelatihan.php:148
+msgid "Tanggal"
+msgstr ""
+
+#: single-pelatihan.php:141
+#: single-pelatihan.php:149
+msgid "Tempat"
+msgstr ""
+
+#: single-pelatihan.php:142
+#: single-pelatihan.php:150
+msgid "Kota"
+msgstr ""
+
+#: single-pelatihan.php:159
+msgid "Formulir pendaftaran"
+msgstr ""
+
+#: single-pelatihan.php:203
+msgid "Pelatihan yang Mungkin Anda Butuhkan"
+msgstr ""

@@ -26,8 +26,8 @@ get_header();
 			<?php endwhile; ?>
 			<?php the_posts_pagination(); ?>
 		<?php else : ?>
-			<h1>Halaman tidak ditemukan</h1>
-			<p>Konten yang Anda cari belum tersedia.</p>
+			<h1><?php esc_html_e( 'Halaman tidak ditemukan', 'fresh-consultant-theme' ); ?></h1>
+			<p><?php esc_html_e( 'Konten yang Anda cari belum tersedia.', 'fresh-consultant-theme' ); ?></p>
 		<?php endif; ?>
 	</div>
 </div>

@@ -14,13 +14,15 @@ foreach ( array( 'pelatihan', 'forms', 'seed' ) as $fc_inc ) {
 }
 
 function fc_setup() {
+	load_theme_textdomain( 'fresh-consultant-theme', get_template_directory() . '/languages' );
+
 	add_theme_support( 'title-tag' );
 	add_theme_support( 'post-thumbnails' );
 	add_theme_support( 'html5', array( 'search-form', 'comment-form', 'comment-list', 'gallery', 'caption', 'style', 'script' ) );
 	register_nav_menus(
 		array(
-			'primary' => 'Menu Utama',
-			'footer'  => 'Menu Footer',
+			'primary' => __( 'Menu Utama', 'fresh-consultant-theme' ),
+			'footer'  => __( 'Menu Footer', 'fresh-consultant-theme' ),
 		)
 	);
 }
@@ -62,7 +64,18 @@ function fc_assets() {
 			'in_footer' => false,
 		)
 	);
-	wp_localize_script( 'fc-main', 'fcData', array( 'ajaxUrl' => admin_url( 'admin-ajax.php' ) ) );
+	wp_localize_script(
+		'fc-main',
+		'fcData',
+		array(
+			'ajaxUrl' => admin_url( 'admin-ajax.php' ),
+			// Field messages and step captions are per element, so templates print them as data attributes.
+			'i18n'    => array(
+				'network'   => fc_form_message( 'network' ),
+				'stepCount' => fc_step_count_template(),
+			),
+		)
+	);
 }
 add_action( 'wp_enqueue_scripts', 'fc_assets' );
 
@@ -130,7 +143,20 @@ function fc_img( $file ) {
  * @return string Plain text; '' when $start is not a valid date.
  */
 function fc_date_id( $start, $end = '' ) {
-	$months = array( 1 => 'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember' );
+	$months = array(
+		1 => __( 'Januari', 'fresh-consultant-theme' ),
+		__( 'Februari', 'fresh-consultant-theme' ),
+		__( 'Maret', 'fresh-consultant-theme' ),
+		__( 'April', 'fresh-consultant-theme' ),
+		__( 'Mei', 'fresh-consultant-theme' ),
+		__( 'Juni', 'fresh-consultant-theme' ),
+		__( 'Juli', 'fresh-consultant-theme' ),
+		__( 'Agustus', 'fresh-consultant-theme' ),
+		__( 'September', 'fresh-consultant-theme' ),
+		__( 'Oktober', 'fresh-consultant-theme' ),
+		__( 'November', 'fresh-consultant-theme' ),
+		__( 'Desember', 'fresh-consultant-theme' ),
+	);
 	$parse  = static function ( $value ) {
 		$date = DateTimeImmutable::createFromFormat( '!Y-m-d', (string) $value );
 		return $date && $date->format( 'Y-m-d' ) === $value ? $date : null;
@@ -212,7 +238,8 @@ function fc_nav_toggle( $output, $item, $depth, $args ) {
 	return $output . sprintf(
 		'<button type="button" class="%s" aria-expanded="false" aria-label="%s">%s</button>',
 		esc_attr( $args->bem . '__toggle' ),
-		esc_attr( 'Submenu ' . wp_strip_all_tags( $item->title ) ),
+		/* translators: %s: menu item title. */
+		esc_attr( sprintf( __( 'Submenu %s', 'fresh-consultant-theme' ), wp_strip_all_tags( $item->title ) ) ),
 		fc_icon( 'chevron-down' )
 	);
 }

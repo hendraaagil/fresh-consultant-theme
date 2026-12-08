@@ -40,24 +40,30 @@ function fc_form_schema( $form ): array {
 
 	if ( 'detail' === $form ) {
 		return array(
-			'nama'       => $field( 'Nama Lengkap', 'text', 'Masukkan nama lengkap Anda', $name ),
-			'perusahaan' => $field( 'Nama Perusahaan', 'text', 'Masukkan nama perusahaan', $firm ),
-			'email'      => $field( 'Email', 'email', 'Masukkan email Anda', $email ),
-			'hp'         => $field( 'No Hp', 'tel', 'Masukkan nomor HP Anda', $phone ),
-			'judul'      => $field( 'Judul Pelatihan', 'text', 'Masukkan judul pelatihan', $required ),
-			'pesan'      => $field( 'Pesan', 'textarea', 'Tulis pesan Anda', $required + array( 'rows' => 1 ) ),
+			'nama'       => $field( __( 'Nama Lengkap', 'fresh-consultant-theme' ), 'text', __( 'Masukkan nama lengkap Anda', 'fresh-consultant-theme' ), $name ),
+			'perusahaan' => $field( __( 'Nama Perusahaan', 'fresh-consultant-theme' ), 'text', __( 'Masukkan nama perusahaan', 'fresh-consultant-theme' ), $firm ),
+			'email'      => $field( __( 'Email', 'fresh-consultant-theme' ), 'email', __( 'Masukkan email Anda', 'fresh-consultant-theme' ), $email ),
+			'hp'         => $field( __( 'No Hp', 'fresh-consultant-theme' ), 'tel', __( 'Masukkan nomor HP Anda', 'fresh-consultant-theme' ), $phone ),
+			'judul'      => $field( __( 'Judul Pelatihan', 'fresh-consultant-theme' ), 'text', __( 'Masukkan judul pelatihan', 'fresh-consultant-theme' ), $required ),
+			'pesan'      => $field( _x( 'Pesan', 'form field label', 'fresh-consultant-theme' ), 'textarea', __( 'Tulis pesan Anda', 'fresh-consultant-theme' ), $required + array( 'rows' => 1 ) ),
 		);
 	}
 
 	if ( 'kontak' === $form ) {
 		$step = static fn( $number, $extra = array() ) => array( 'step' => $number ) + $extra;
 		$wide = array( 'wide' => true );
+		// value (validated and stored) => label.
+		$methods = array(
+			'Online'     => __( 'Online', 'fresh-consultant-theme' ),
+			'Tatap Muka' => __( 'Tatap Muka', 'fresh-consultant-theme' ),
+			'In-House'   => __( 'In-House', 'fresh-consultant-theme' ),
+		);
 		return array(
-			'judul'      => $field( 'Judul Pelatihan', 'text', 'Masukkan judul pelatihan', $step( 1 ) ),
+			'judul'      => $field( __( 'Judul Pelatihan', 'fresh-consultant-theme' ), 'text', __( 'Masukkan judul pelatihan', 'fresh-consultant-theme' ), $step( 1 ) ),
 			'peserta'    => $field(
-				'Jumlah Peserta',
+				__( 'Jumlah Peserta', 'fresh-consultant-theme' ),
 				'number',
-				'Contoh : 10 Peserta',
+				__( 'Contoh : 10 Peserta', 'fresh-consultant-theme' ),
 				$step(
 					1,
 					array(
@@ -66,18 +72,18 @@ function fc_form_schema( $form ): array {
 					)
 				)
 			),
-			'perusahaan' => $field( 'Nama Perusahaan', 'text', 'Masukkan nama perusahaan', $step( 1, $firm + $wide ) ),
-			'nama'       => $field( 'Nama Lengkap', 'text', 'Masukkan nama lengkap Anda', $step( 2, $name ) ),
-			'jabatan'    => $field( 'Jabatan', 'text', 'Masukkan jabatan Anda', $step( 2, array( 'autocomplete' => 'organization-title' ) ) ),
-			'email'      => $field( 'Email', 'email', 'Masukkan email Anda', $step( 2, $email ) ),
-			'hp'         => $field( 'No HP', 'tel', 'Masukkan nomor HP Anda', $step( 2, $phone ) ),
-			'metode'     => $field( 'Metode', 'select', 'Pilih metode', $step( 3, array( 'options' => array( 'Online', 'Tatap Muka', 'In-House' ) ) ) ),
-			'lokasi'     => $field( 'Lokasi', 'text', 'Masukkan lokasi pelatihan', $step( 3 ) ),
-			'tanggal'    => $field( 'Rencana Tanggal', 'date', '', $step( 3, array( 'min' => current_time( 'Y-m-d' ) ) ) ),
+			'perusahaan' => $field( __( 'Nama Perusahaan', 'fresh-consultant-theme' ), 'text', __( 'Masukkan nama perusahaan', 'fresh-consultant-theme' ), $step( 1, $firm + $wide ) ),
+			'nama'       => $field( __( 'Nama Lengkap', 'fresh-consultant-theme' ), 'text', __( 'Masukkan nama lengkap Anda', 'fresh-consultant-theme' ), $step( 2, $name ) ),
+			'jabatan'    => $field( __( 'Jabatan', 'fresh-consultant-theme' ), 'text', __( 'Masukkan jabatan Anda', 'fresh-consultant-theme' ), $step( 2, array( 'autocomplete' => 'organization-title' ) ) ),
+			'email'      => $field( __( 'Email', 'fresh-consultant-theme' ), 'email', __( 'Masukkan email Anda', 'fresh-consultant-theme' ), $step( 2, $email ) ),
+			'hp'         => $field( __( 'No HP', 'fresh-consultant-theme' ), 'tel', __( 'Masukkan nomor HP Anda', 'fresh-consultant-theme' ), $step( 2, $phone ) ),
+			'metode'     => $field( __( 'Metode', 'fresh-consultant-theme' ), 'select', __( 'Pilih metode', 'fresh-consultant-theme' ), $step( 3, array( 'options' => $methods ) ) ),
+			'lokasi'     => $field( __( 'Lokasi', 'fresh-consultant-theme' ), 'text', __( 'Masukkan lokasi pelatihan', 'fresh-consultant-theme' ), $step( 3 ) ),
+			'tanggal'    => $field( __( 'Rencana Tanggal', 'fresh-consultant-theme' ), 'date', '', $step( 3, array( 'min' => current_time( 'Y-m-d' ) ) ) ),
 			'pesan'      => $field(
-				'Pesan',
+				_x( 'Pesan', 'form field label', 'fresh-consultant-theme' ),
 				'textarea',
-				'Tulis pesan Anda',
+				__( 'Tulis pesan Anda', 'fresh-consultant-theme' ),
 				$step(
 					3,
 					$required + $wide + array(
@@ -98,22 +104,27 @@ function fc_field_messages( array $field ): array {
 	$messages = array();
 
 	if ( $field['required'] ) {
-		$messages['required'] = "{$label} wajib diisi.";
+		/* translators: %s: field label. */
+		$messages['required'] = sprintf( __( '%s wajib diisi.', 'fresh-consultant-theme' ), $label );
 	}
 	if ( 'email' === $field['type'] ) {
-		$messages['pattern'] = 'Format email tidak valid, contoh: nama@perusahaan.com.';
+		$messages['pattern'] = __( 'Format email tidak valid, contoh: nama@perusahaan.com.', 'fresh-consultant-theme' );
 	} elseif ( 'tel' === $field['type'] ) {
-		$messages['pattern'] = 'Nomor HP tidak valid, contoh: 0812 3456 7890.';
+		$messages['pattern'] = __( 'Nomor HP tidak valid, contoh: 0812 3456 7890.', 'fresh-consultant-theme' );
 	} elseif ( 'number' === $field['type'] ) {
-		$messages['invalid'] = "{$label} harus berupa angka bulat.";
-		$messages['min']     = "{$label} minimal {$field['min']}.";
-		$messages['max']     = "{$label} maksimal {$field['max']}.";
+		/* translators: %s: field label. */
+		$messages['invalid'] = sprintf( __( '%s harus berupa angka bulat.', 'fresh-consultant-theme' ), $label );
+		/* translators: 1: field label, 2: lowest allowed number. */
+		$messages['min'] = sprintf( __( '%1$s minimal %2$d.', 'fresh-consultant-theme' ), $label, $field['min'] );
+		/* translators: 1: field label, 2: highest allowed number. */
+		$messages['max'] = sprintf( __( '%1$s maksimal %2$d.', 'fresh-consultant-theme' ), $label, $field['max'] );
 	} elseif ( 'date' === $field['type'] ) {
-		$messages['invalid'] = 'Tanggal tidak valid.';
-		$messages['min']     = 'Tanggal tidak boleh sebelum hari ini.';
+		$messages['invalid'] = __( 'Tanggal tidak valid.', 'fresh-consultant-theme' );
+		$messages['min']     = __( 'Tanggal tidak boleh sebelum hari ini.', 'fresh-consultant-theme' );
 	}
 	if ( isset( $field['minlength'] ) ) {
-		$messages['minlength'] = "{$label} minimal {$field['minlength']} karakter.";
+		/* translators: 1: field label, 2: minimum number of characters. */
+		$messages['minlength'] = sprintf( __( '%1$s minimal %2$d karakter.', 'fresh-consultant-theme' ), $label, $field['minlength'] );
 	}
 
 	return $messages;
@@ -151,8 +162,9 @@ function fc_field_error( array $field, string $value ): string {
 			return $messages['min'];
 		}
 	}
-	if ( 'select' === $field['type'] && ! in_array( $value, $field['options'], true ) ) {
-		return "{$field['label']} tidak valid.";
+	if ( 'select' === $field['type'] && ! isset( $field['options'][ $value ] ) ) {
+		/* translators: %s: field label. */
+		return sprintf( __( '%s tidak valid.', 'fresh-consultant-theme' ), $field['label'] );
 	}
 
 	return '';
@@ -218,8 +230,8 @@ function fc_field( $form, $name, $args = array() ) {
 		printf( '<textarea%s>%s</textarea>', $html, esc_textarea( $value ) );
 	} elseif ( 'select' === $type ) {
 		printf( '<select%s><option value="">%s</option>', $html, esc_html( $field['placeholder'] ) );
-		foreach ( $field['options'] as $option ) {
-			printf( '<option value="%s"%s>%s</option>', esc_attr( $option ), selected( $value, $option, false ), esc_html( $option ) );
+		foreach ( $field['options'] as $option => $text ) {
+			printf( '<option value="%s"%s>%s</option>', esc_attr( $option ), selected( $value, $option, false ), esc_html( $text ) );
 		}
 		echo '</select>';
 	} else {
@@ -230,15 +242,21 @@ function fc_field( $form, $name, $args = array() ) {
 	printf( '<p class="form__error" id="%s-error"></p></div>', esc_attr( $id ) );
 }
 
+/** Progress caption of the Kontak form, shared by the template and main.js. */
+function fc_step_count_template(): string {
+	/* translators: 1: current step, 2: number of steps. */
+	return __( 'Langkah %1$d dari %2$d', 'fresh-consultant-theme' );
+}
+
 /** User-facing status texts. */
 function fc_form_message( $key ): string {
 	$messages = array(
-		'success' => 'Terima kasih, pendaftaran Anda sudah kami terima. Tim kami akan segera menghubungi Anda.',
-		'error'   => 'Pendaftaran belum terkirim. Periksa kembali isian Anda lalu coba lagi.',
-		'network' => 'Pendaftaran gagal dikirim. Periksa koneksi internet Anda lalu coba lagi.',
-		'invalid' => 'Periksa kembali isian yang ditandai.',
-		'expired' => 'Sesi formulir sudah berakhir. Muat ulang halaman lalu coba lagi.',
-		'save'    => 'Pendaftaran gagal disimpan. Silakan coba lagi.',
+		'success' => __( 'Terima kasih, pendaftaran Anda sudah kami terima. Tim kami akan segera menghubungi Anda.', 'fresh-consultant-theme' ),
+		'error'   => __( 'Pendaftaran belum terkirim. Periksa kembali isian Anda lalu coba lagi.', 'fresh-consultant-theme' ),
+		'network' => __( 'Pendaftaran gagal dikirim. Periksa koneksi internet Anda lalu coba lagi.', 'fresh-consultant-theme' ),
+		'invalid' => __( 'Periksa kembali isian yang ditandai.', 'fresh-consultant-theme' ),
+		'expired' => __( 'Sesi formulir sudah berakhir. Muat ulang halaman lalu coba lagi.', 'fresh-consultant-theme' ),
+		'save'    => __( 'Pendaftaran gagal disimpan. Silakan coba lagi.', 'fresh-consultant-theme' ),
 	);
 	return $messages[ $key ] ?? $messages['error'];
 }
@@ -255,10 +273,9 @@ function fc_form_open( $form, $extra_hidden = array() ) {
 	$status = in_array( $status, array( 'success', 'error' ), true ) ? $status : '';
 
 	printf(
-		'<form class="form form--%1$s" id="fc-form-%1$s" method="post" action="%2$s" novalidate data-fc-form data-error="%3$s">',
+		'<form class="form form--%1$s" id="fc-form-%1$s" method="post" action="%2$s" novalidate data-fc-form>',
 		esc_attr( $form ),
-		esc_url( admin_url( 'admin-post.php' ) ),
-		esc_attr( fc_form_message( 'network' ) )
+		esc_url( admin_url( 'admin-post.php' ) )
 	);
 
 	$hidden = array_merge(
@@ -273,7 +290,7 @@ function fc_form_open( $form, $extra_hidden = array() ) {
 	}
 	wp_nonce_field( 'fc_submit', 'fc_nonce' );
 
-	echo '<div class="form__trap" aria-hidden="true"><label>Kosongkan kolom ini <input type="text" name="fc_trap" tabindex="-1" autocomplete="off"></label></div>';
+	printf( '<div class="form__trap" aria-hidden="true"><label>%s <input type="text" name="fc_trap" tabindex="-1" autocomplete="off"></label></div>', esc_html__( 'Kosongkan kolom ini', 'fresh-consultant-theme' ) );
 	printf(
 		'<p class="form__status%s" role="status">%s</p>',
 		esc_attr( $status ? " form__status--{$status}" : '' ),
@@ -294,13 +311,13 @@ function fc_register_pendaftaran() {
 		'pendaftaran',
 		array(
 			'labels'       => array(
-				'name'               => 'Pendaftaran',
-				'singular_name'      => 'Pendaftaran',
-				'edit_item'          => 'Detail Pendaftaran',
-				'search_items'       => 'Cari Pendaftaran',
-				'not_found'          => 'Belum ada pendaftaran.',
-				'not_found_in_trash' => 'Tidak ada pendaftaran di tong sampah.',
-				'all_items'          => 'Semua Pendaftaran',
+				'name'               => __( 'Pendaftaran', 'fresh-consultant-theme' ),
+				'singular_name'      => __( 'Pendaftaran', 'fresh-consultant-theme' ),
+				'edit_item'          => __( 'Detail Pendaftaran', 'fresh-consultant-theme' ),
+				'search_items'       => __( 'Cari Pendaftaran', 'fresh-consultant-theme' ),
+				'not_found'          => __( 'Belum ada pendaftaran.', 'fresh-consultant-theme' ),
+				'not_found_in_trash' => __( 'Tidak ada pendaftaran di tong sampah.', 'fresh-consultant-theme' ),
+				'all_items'          => __( 'Semua Pendaftaran', 'fresh-consultant-theme' ),
 			),
 			'public'       => false,
 			'show_ui'      => true,
@@ -379,7 +396,8 @@ function fc_handle_submit() {
 	}
 
 	$title = "{$values['nama']} — {$values['perusahaan']}";
-	$lines = array( 'Formulir: ' . ( 'detail' === $form ? 'Halaman pelatihan' : 'Kontak' ) );
+	/* translators: %s: form the submission came from. */
+	$lines = array( sprintf( __( 'Formulir: %s', 'fresh-consultant-theme' ), 'detail' === $form ? __( 'Halaman pelatihan', 'fresh-consultant-theme' ) : _x( 'Kontak', 'form name', 'fresh-consultant-theme' ) ) );
 	$meta  = array( '_fc_form' => $form );
 	foreach ( $schema as $name => $field ) {
 		$lines[]               = $field['label'] . ': ' . ( '' === $values[ $name ] ? '-' : $values[ $name ] );
@@ -388,7 +406,8 @@ function fc_handle_submit() {
 	// Hidden input, so untrusted: kept only when it names a published training.
 	$pelatihan_id = 'detail' === $form ? absint( fc_post( 'pelatihan_id' ) ) : 0;
 	if ( $pelatihan_id && 'pelatihan' === get_post_type( $pelatihan_id ) && 'publish' === get_post_status( $pelatihan_id ) ) {
-		$lines[]                  = "ID Pelatihan: {$pelatihan_id}";
+		/* translators: %d: post ID. */
+		$lines[]                  = sprintf( __( 'ID Pelatihan: %d', 'fresh-consultant-theme' ), $pelatihan_id );
 		$meta['_fc_pelatihan_id'] = $pelatihan_id;
 	}
 	$content = implode( "\n", $lines );
@@ -412,7 +431,8 @@ function fc_handle_submit() {
 	// Best effort: the submission is already stored.
 	wp_mail(
 		get_option( 'admin_email' ),
-		wp_specialchars_decode( '[' . get_option( 'blogname' ) . "] Pendaftaran baru: {$title}", ENT_QUOTES ),
+		/* translators: 1: site name, 2: registrant and company. */
+		wp_specialchars_decode( sprintf( __( '[%1$s] Pendaftaran baru: %2$s', 'fresh-consultant-theme' ), get_option( 'blogname' ), $title ), ENT_QUOTES ),
 		wp_specialchars_decode( $content, ENT_QUOTES ),
 		array( "Reply-To: {$values['email']}" )
 	);
