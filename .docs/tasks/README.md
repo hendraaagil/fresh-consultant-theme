@@ -63,3 +63,4 @@ depends_on: ["01", "02"]
 | 25 | Morph training title in list to detail view transition | — |
 | 26 | Fix pagereveal timing race in view transitions | — |
 | 27 | Mention site name step in README | — |
+| 28 | Search keyboard shortcut and no active state in footer nav | — |
