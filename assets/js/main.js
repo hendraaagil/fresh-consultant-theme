@@ -81,3 +81,111 @@
 
   desktop.addEventListener('change', () => setMenu(false));
 })();
+
+/* form: validation and AJAX submit for form[data-fc-form] */
+(() => {
+  'use strict';
+
+  // Message texts come from PHP (data-messages); checks mirror fc_field_error().
+  const errorFor = (field) => {
+    const messages = JSON.parse(field.dataset.messages || '{}');
+    const value = field.value.trim();
+    const { badInput, rangeUnderflow, rangeOverflow } = field.validity;
+    const pattern = field.getAttribute('pattern');
+
+    if (badInput) return messages.invalid;
+    if (!value) return field.required ? messages.required : '';
+    if (pattern && !new RegExp(`^(?:${pattern})$`, 'u').test(value)) return messages.pattern;
+    if ([...value].length < Number(field.getAttribute('minlength'))) return messages.minlength;
+    if (field.type === 'number' && !/^-?\d+$/.test(value)) return messages.invalid;
+    if (rangeUnderflow) return messages.min;
+    if (rangeOverflow) return messages.max;
+    return '';
+  };
+
+  const setError = (field, message) => {
+    if (message) field.setAttribute('aria-invalid', 'true');
+    else field.removeAttribute('aria-invalid');
+    field.classList.toggle('form__control--valid', !message && field.value.trim() !== '');
+    document.getElementById(`${field.id}-error`).textContent = message;
+  };
+
+  const validate = (field) => {
+    setError(field, errorFor(field));
+    return !field.hasAttribute('aria-invalid');
+  };
+
+  // `fc:invalid` fires first so a multi-step form can reveal the field before it is focused.
+  const focusField = (field) => {
+    field.dispatchEvent(new CustomEvent('fc:invalid', { bubbles: true }));
+    field.focus();
+  };
+
+  const validateFields = (fields) => {
+    const invalid = [...fields].filter((field) => !validate(field));
+    if (invalid.length) focusField(invalid[0]);
+    return !invalid.length;
+  };
+  window.fcValidateFields = validateFields;
+
+  document.querySelectorAll('form[data-fc-form]').forEach((form) => {
+    const status = form.querySelector('.form__status');
+    const controls = form.querySelectorAll('.form__control');
+    let pending = false;
+
+    const setStatus = (message) => {
+      status.textContent = message;
+      status.className = message ? 'form__status form__status--error' : 'form__status';
+    };
+
+    form.addEventListener('focusout', (event) => {
+      // Moving to a button: an error appearing now would shift it away from the pointer.
+      if (!event.target.matches('.form__control') || event.relatedTarget?.matches('button')) return;
+      validate(event.target);
+    });
+    form.addEventListener('input', (event) => {
+      if (event.target.getAttribute('aria-invalid') === 'true') validate(event.target);
+    });
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      if (pending) return;
+      setStatus('');
+      if (!validateFields(controls)) return;
+
+      const button = event.submitter || form.querySelector('[type="submit"]');
+      pending = true;
+      button?.classList.add('btn--loading');
+      button?.setAttribute('aria-disabled', 'true');
+
+      try {
+        const response = await fetch(fcData.ajaxUrl, {
+          method: 'POST',
+          body: new FormData(form),
+          signal: AbortSignal.timeout(30000),
+        });
+        const { success, data } = await response.json();
+
+        if (success) {
+          const panel = form.querySelector('.form__template').content.firstElementChild.cloneNode(true);
+          panel.querySelector('.form__success-text').textContent = data.message;
+          form.replaceChildren(panel);
+          panel.focus({ preventScroll: true });
+          panel.scrollIntoView({ block: 'center' });
+          return;
+        }
+
+        setStatus(data.message);
+        const invalid = [...controls].filter((field) => data.errors?.[field.name]);
+        invalid.forEach((field) => setError(field, data.errors[field.name]));
+        if (invalid.length) focusField(invalid[0]);
+      } catch {
+        setStatus(form.dataset.error);
+      } finally {
+        pending = false;
+        button?.classList.remove('btn--loading');
+        button?.removeAttribute('aria-disabled');
+      }
+    });
+  });
+})();

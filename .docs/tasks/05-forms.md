@@ -1,7 +1,7 @@
 ---
 id: "05"
 title: "Forms: schema, handler & validation"
-status: todo
+status: done
 agent: executor
 depends_on: ["01"]
 ---
@@ -27,10 +27,12 @@ One form system shared by the detail-page form (task 08) and the Kontak multi-st
 
 ## Acceptance criteria
 
-- [ ] Submitting empty → every required field shows its message; fixing a field clears its error live.
-- [ ] Invalid email / phone / number / short message show the §7.3 messages, identical client- and server-side (verify by disabling JS validation).
-- [ ] Valid submission creates a `pendaftaran` post visible in wp-admin with all fields.
-- [ ] Bad nonce or filled honeypot is rejected without creating a post.
-- [ ] Works without JS (posts and redirects with a status banner).
+- [x] Submitting empty → every required field shows its message; fixing a field clears its error live.
+- [x] Invalid email / phone / number / short message show the §7.3 messages, identical client- and server-side (verify by disabling JS validation).
+- [x] Valid submission creates a `pendaftaran` post visible in wp-admin with all fields.
+- [x] Bad nonce or filled honeypot is rejected without creating a post.
+- [x] Works without JS (posts and redirects with a status banner).
 
 ## Log
+- 2026-12-08 dispatcher: started
+- 2026-12-08 dispatcher: done. Schema-driven forms, handler, private pendaftaran CPT, client validation. Tasks 08/09: use fc_form_open/fc_field/fc_form_close, window.fcValidateFields and the fc:invalid event; success replaces form contents. Task 06: consider timezone Asia/Jakarta (UTC now). Paused here at user request.
