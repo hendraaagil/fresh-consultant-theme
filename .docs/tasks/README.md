@@ -57,3 +57,7 @@ depends_on: ["01", "02"]
 | 19 | Set local site language to Indonesian | — |
 | 20 | Update install docs (language step, release zip) | — |
 | 21 | Set local site name | — |
+| 22 | Keep footer at the bottom on short pages | — |
+| 23 | Remove active state from Pelatihan dropdown items | — |
+| 24 | Reorder Kontak step 3 fields | — |
+| 25 | Morph training title in list to detail view transition | — |
