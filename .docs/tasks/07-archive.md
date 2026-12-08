@@ -1,7 +1,7 @@
 ---
 id: "07"
 title: Pelatihan archive page (Design 1.1)
-status: todo
+status: done
 agent: executor
 depends_on: ["03", "04", "06"]
 ---
@@ -29,9 +29,11 @@ depends_on: ["03", "04", "06"]
 
 ## Acceptance criteria
 
-- [ ] Visual parity with Design 1.1 at 1440px (spacing, colors, card layout, pagination).
-- [ ] Search and each filter narrow results; params combine; Sertifikasi filter hides the other section.
-- [ ] Paging one section leaves the other's page unchanged.
-- [ ] 375px: no horizontal overflow, cards single column, filters usable.
+- [x] Visual parity with Design 1.1 at 1440px (spacing, colors, card layout, pagination).
+- [x] Search and each filter narrow results; params combine; Sertifikasi filter hides the other section.
+- [x] Paging one section leaves the other's page unchanged.
+- [x] 375px: no horizontal overflow, cards single column, filters usable.
 
 ## Log
+- 2026-12-08 dispatcher: started
+- 2026-12-08 dispatcher: done. Archive with hero, filters, two sections and independent pagination. Choices to confirm: card badge shows "Tatap Muka" without "(Offline)"; "Tanggal terdekat" = upcoming first, then past. Reusable card: template-parts/card-pelatihan.php.

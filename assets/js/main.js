@@ -82,6 +82,22 @@
   desktop.addEventListener('change', () => setMenu(false));
 })();
 
+/* filter-bar: submit as soon as a select changes */
+(() => {
+  'use strict';
+
+  const form = document.querySelector('.filter-bar__form');
+  if (!form) return;
+
+  form.addEventListener('change', (event) => {
+    if (event.target.matches('.filter-bar__select')) form.requestSubmit();
+  });
+  // Back/forward cache restores the changed value over the old results.
+  window.addEventListener('pageshow', (event) => {
+    if (event.persisted) form.reset();
+  });
+})();
+
 /* form: validation and AJAX submit for form[data-fc-form] */
 (() => {
   'use strict';

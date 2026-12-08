@@ -207,3 +207,81 @@ function fc_thumb_url( $post_id, $size = 'large' ): string {
 function fc_is_sertifikasi( $post_id ): bool {
 	return '1' === get_post_meta( $post_id, '_fc_sertifikasi', true );
 }
+
+/*
+ * Archive query. The GET names differ from the taxonomy query vars on purpose,
+ * so that the main query is never filtered (and never 404s).
+ */
+
+/** Sanitized archive filters from the URL, '' when not set. */
+function fc_pelatihan_filters(): array {
+	$filters = array();
+	foreach ( array( 'q', 'kategori', 'metode', 'lokasi', 'sertifikasi', 'urutkan' ) as $key ) {
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended, WordPress.Security.ValidatedSanitizedInput -- read-only filter, sanitized below.
+		$value           = isset( $_GET[ $key ] ) && is_string( $_GET[ $key ] ) ? wp_unslash( $_GET[ $key ] ) : '';
+		$filters[ $key ] = in_array( $key, array( 'kategori', 'metode', 'lokasi' ), true ) ? sanitize_title( $value ) : sanitize_text_field( $value );
+	}
+	return $filters;
+}
+
+/** "Tanggal terdekat": upcoming soonest first, then past (latest first), then undated. */
+function fc_order_by_start_date( $clauses ) {
+	global $wpdb;
+	$today               = $wpdb->prepare( '%s', current_time( 'Y-m-d' ) );
+	$clauses['join']    .= " LEFT JOIN {$wpdb->postmeta} AS fc_start ON fc_start.post_id = {$wpdb->posts}.ID AND fc_start.meta_key = '_fc_date_start'";
+	$clauses['orderby']  = "fc_start.meta_value IS NULL, fc_start.meta_value < {$today}, ABS( DATEDIFF( fc_start.meta_value, {$today} ) ), {$wpdb->posts}.ID DESC";
+	return $clauses;
+}
+
+/** One archive section: 12 per page, filtered by the URL. A page past the end falls back to page 1. */
+function fc_pelatihan_query( bool $sertifikasi, int $paged = 1 ): WP_Query {
+	$filters = fc_pelatihan_filters();
+	$args    = array(
+		'post_type'      => 'pelatihan',
+		'post_status'    => 'publish',
+		'posts_per_page' => 12,
+		'paged'          => max( 1, $paged ),
+		's'              => $filters['q'],
+		'orderby'        => 'judul' === $filters['urutkan']
+			? array(
+				'title' => 'ASC',
+				'ID'    => 'ASC',
+			)
+			: array(
+				'date' => 'DESC',
+				'ID'   => 'DESC',
+			),
+		'meta_query'     => array(
+			$sertifikasi
+				? array(
+					'key'   => '_fc_sertifikasi',
+					'value' => '1',
+				)
+				: array(
+					'key'     => '_fc_sertifikasi',
+					'compare' => 'NOT EXISTS',
+				),
+		),
+	);
+
+	foreach ( array( 'kategori', 'metode', 'lokasi' ) as $key ) {
+		if ( '' !== $filters[ $key ] ) {
+			$args['tax_query'][] = array(
+				'taxonomy' => "{$key}_pelatihan",
+				'field'    => 'slug',
+				'terms'    => $filters[ $key ],
+			);
+		}
+	}
+
+	$by_date = 'tanggal' === $filters['urutkan'];
+	if ( $by_date ) {
+		add_filter( 'posts_clauses', 'fc_order_by_start_date' );
+	}
+	$query = new WP_Query( $args );
+	if ( $by_date ) {
+		remove_filter( 'posts_clauses', 'fc_order_by_start_date' );
+	}
+
+	return ! $query->posts && $paged > 1 ? fc_pelatihan_query( $sertifikasi ) : $query;
+}
