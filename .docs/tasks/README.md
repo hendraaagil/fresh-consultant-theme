@@ -30,7 +30,7 @@ depends_on: ["01", "02"]
 - Only the dispatcher changes `status` and writes to `## Log`.
 - `blocked` must come with a Log line saying why.
 - A task is `done` only when every acceptance criterion is checked (`- [x]`).
-- QA is manual by the user after all tasks are done; revisions become new tasks (`11-…`, `12-…`) in the same format.
+- QA is manual by the user after all tasks are done; revisions become new tasks (next free number) in the same format.
 
 ## Order
 
@@ -46,3 +46,9 @@ depends_on: ["01", "02"]
 | 08 | Pelatihan detail page (Design 1.2) | 05, 07 |
 | 09 | Kontak multi-step page (Design 1.3) | 03, 05, 06 |
 | 10 | View transitions & motion polish | 07, 08, 09 |
+| 11 | Complete theme header metadata | — |
+| 12 | Split CSS into files and load per page | — |
+| 13 | 404 and search results templates | 12 |
+| 14 | Make theme strings translatable | 11, 13 |
+| 15 | Theme screenshot | 13 |
+| 16 | GitHub Action to release an installable theme zip on tag | 11, 12, 14, 15 |
