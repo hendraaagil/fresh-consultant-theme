@@ -1,7 +1,7 @@
 ---
 id: "18"
 title: Add 404 and search files to architecture doc
-status: todo
+status: done
 agent: executor
 depends_on: []
 ---
@@ -22,6 +22,8 @@ depends_on: []
 
 ## Acceptance criteria
 
-- [ ] Every PHP template and CSS file in the repo is listed in §3.
+- [x] Every PHP template and CSS file in the repo is listed in §3.
 
 ## Log
+- 2026-12-08 dispatcher: started
+- 2026-12-08 dispatcher: done. Architecture §3 and §5 now cover 404 and search.

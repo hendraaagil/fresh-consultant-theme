@@ -125,6 +125,9 @@ fresh-consultant-theme/
 ├── archive-pelatihan.php    Design 1.1
 ├── single-pelatihan.php     Design 1.2
 ├── page-kontak.php          Design 1.3 (auto-used for page slug `kontak`)
+├── 404.php                  Not found
+├── search.php               Core search results (`?s=`)
+├── searchform.php           Site search form (`get_search_form()`)
 ├── template-parts/
 │   └── card-pelatihan.php   Training card (list, related)
 ├── languages/               Translation template (§7.6)
@@ -134,9 +137,10 @@ fresh-consultant-theme/
     │   ├── layout.css           site-header, nav, search-popover, site-footer
     │   ├── components.css       card-grid, training-card, pagination, form
     │   ├── motion.css           Cross-document view transitions
-    │   ├── archive.css          page-hero, filter-bar (pelatihan list only)
+    │   ├── archive.css          page-hero, filter-bar (pelatihan list, 404, search)
     │   ├── single-pelatihan.css Detail-only blocks, incl. form-card
-    │   └── kontak.css           register (Kontak only)
+    │   ├── kontak.css           register (Kontak only)
+    │   └── utility-pages.css    search-form, search-group, search-result, not-found (404, search)
     ├── js/main.js           All interactivity (no deps)
     └── img/                 Assets cropped from the mockups
 ```
@@ -183,8 +187,9 @@ Naming: `block__element--modifier`, one block per component, no nesting of block
 JS hooks use the same BEM classes or `data-*` attributes; state is expressed with modifier classes or ARIA attributes (`aria-expanded`, `aria-invalid`, `aria-current`).
 
 All CSS goes in `assets/css/`, one file per block (§3). `base` → `layout` → `components` → `motion` load on every page,
-then at most one page file. Overrides of a block (media queries, reduced motion) go in that block's file, because an
-earlier file loses to a later one at equal specificity.
+then at most one page file. The exception is 404 and search, which load `archive.css` (to reuse `filter-bar`) and then
+`utility-pages.css`. Overrides of a block (media queries, reduced motion) go in that block's file, because an earlier
+file loses to a later one at equal specificity.
 
 | Block                                                                   | Where            | Notes                                                                                                                                                                                 |
 | ----------------------------------------------------------------------- | ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -202,6 +207,9 @@ earlier file loses to a later one at equal specificity.
 | `form`, `form-card`                                                     | detail, kontak   | Shared field markup from schema                                                                                                                                                       |
 | `register`                                                              | kontak           | Side panel + progress + steps                                                                                                                                                         |
 | `site-footer`                                                           | all              | Brand, badges, nav menu, contacts, socials                                                                                                                                            |
+| `search-form`                                                           | 404, search      | `searchform.php`; input and button reuse `filter-bar__*` from `archive.css`                                                                                                           |
+| `search-group`, `search-result`                                         | search           | Pelatihan results in `card-grid`, other post types as a list; also uses `pagination`                                                                                                  |
+| `not-found`                                                             | 404              | Large code, search form, links to home and the pelatihan list                                                                                                                         |
 
 ### Responsive behaviour
 
