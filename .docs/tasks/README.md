@@ -61,3 +61,5 @@ depends_on: ["01", "02"]
 | 23 | Remove active state from Pelatihan dropdown items | — |
 | 24 | Reorder Kontak step 3 fields | — |
 | 25 | Morph training title in list to detail view transition | — |
+| 26 | Fix pagereveal timing race in view transitions | — |
+| 27 | Mention site name step in README | — |
