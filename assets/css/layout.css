@@ -572,7 +572,6 @@ body:has(.site-header--open) {
 }
 
 .site-footer__link:hover,
-.site-footer__link--current,
 .site-footer__contact:hover {
   text-decoration: underline;
   text-underline-offset: var(--space-1);

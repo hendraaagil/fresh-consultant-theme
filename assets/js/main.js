@@ -81,6 +81,13 @@
 
   desktop.addEventListener('change', () => setMenu(false));
 
+  // search-popover: Ctrl/Cmd+K toggles it.
+  document.addEventListener('keydown', (event) => {
+    if (!(event.ctrlKey || event.metaKey) || event.shiftKey || event.altKey || event.key.toLowerCase() !== 'k') return;
+    event.preventDefault();
+    if (!event.repeat) document.getElementById('fc-search').togglePopover();
+  });
+
   // search-popover: close it before a page transition captures the page. Its backdrop
   // does not cover the separately captured header, which would light up on its own.
   window.addEventListener('pageswap', (event) => {

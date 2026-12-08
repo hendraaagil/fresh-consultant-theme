@@ -1,7 +1,7 @@
 ---
 id: "28"
 title: Search keyboard shortcut and no active state in footer nav
-status: todo
+status: done
 agent: executor
 depends_on: []
 ---
@@ -27,11 +27,13 @@ Ctrl+K (Windows/Linux) or Cmd+K (macOS) opens the header search dialog, and the 
 
 ## Acceptance criteria
 
-- [ ] Ctrl+K and Cmd+K open the search dialog with the input focused, on every page.
-- [ ] Pressing the shortcut again, or Esc, closes it.
-- [ ] The header search button still works.
-- [ ] On `/kontak/` and `/tentang-kami/`, the matching footer link is not underlined, and underlines on hover.
-- [ ] Header nav still marks the current page.
-- [ ] No console errors.
+- [x] Ctrl+K and Cmd+K open the search dialog with the input focused, on every page.
+- [x] Pressing the shortcut again, or Esc, closes it.
+- [x] The header search button still works.
+- [x] On `/kontak/` and `/tentang-kami/`, the matching footer link is not underlined, and underlines on hover.
+- [x] Header nav still marks the current page.
+- [x] No console errors.
 
 ## Log
+- 2026-12-08 dispatcher: started
+- 2026-12-08 dispatcher: done. Added Ctrl/Cmd+K search shortcut and removed footer nav current-page underline; browser behaviour checked by executor, dispatcher checked diff, JS syntax and served markup.
