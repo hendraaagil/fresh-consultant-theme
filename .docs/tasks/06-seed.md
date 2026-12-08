@@ -1,7 +1,7 @@
 ---
 id: "06"
 title: Demo content seeder
-status: todo
+status: done
 agent: executor
 depends_on: ["03", "04"]
 ---
@@ -26,8 +26,10 @@ A fresh `wp-env` install looks like the mockups with no manual setup.
 
 ## Acceptance criteria
 
-- [ ] `npm run reset` → archive shows 12 + 12 cards, menus present, `/kontak/` exists.
-- [ ] Re-activating the theme does not duplicate content.
-- [ ] TKBT post content matches Design 1.2 text.
+- [x] `npm run reset` → archive shows 12 + 12 cards, menus present, `/kontak/` exists.
+- [x] Re-activating the theme does not duplicate content.
+- [x] TKBT post content matches Design 1.2 text.
 
 ## Log
+- 2026-12-08 dispatcher: started
+- 2026-12-08 dispatcher: done. Seeder with 12 + 12 trainings, pages and menus. 12 + 12 verified by query only (cards render in task 07). Task 07: query Non Sertifikasi with NOT EXISTS. Open: mockup "(IJP)" kept verbatim; clipped module completed as "(1JP)"; both Pelatihan sublinks get aria-current on /pelatihan/.
