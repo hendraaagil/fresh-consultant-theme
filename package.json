@@ -1,0 +1,13 @@
+{
+  "name": "fresh-consultant-theme",
+  "private": true,
+  "scripts": {
+    "start": "wp-env start",
+    "stop": "wp-env stop",
+    "reset": "wp-env reset && wp-env start",
+    "wp": "wp-env run cli wp"
+  },
+  "devDependencies": {
+    "@wordpress/env": "^12.3.0"
+  }
+}

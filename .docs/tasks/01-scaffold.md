@@ -1,7 +1,7 @@
 ---
 id: "01"
 title: Project scaffold, design tokens & base styles
-status: todo
+status: done
 agent: executor
 depends_on: []
 ---
@@ -28,10 +28,12 @@ Runnable empty theme under wp-env with all design tokens and shared base styles 
 
 ## Acceptance criteria
 
-- [ ] `npm install && npm start` brings up http://localhost:8888 with the theme active and pretty permalinks.
-- [ ] No PHP notices/warnings with `WP_DEBUG` on (`wp-env run cli php -l` passes on every PHP file).
-- [ ] All tokens from architecture §2 present in `:root`; no hard-coded colors outside `:root`.
-- [ ] `fc_date_id('2026-09-02','2026-09-04')` → `2 - 4 September 2026`; `fc_date_id('2026-08-30','2026-09-02')` → `30 Agustus - 2 September 2026`.
-- [ ] All class names are BEM.
+- [x] `npm install && npm start` brings up http://localhost:8888 with the theme active and pretty permalinks.
+- [x] No PHP notices/warnings with `WP_DEBUG` on (`wp-env run cli php -l` passes on every PHP file).
+- [x] All tokens from architecture §2 present in `:root`; no hard-coded colors outside `:root`.
+- [x] `fc_date_id('2026-09-02','2026-09-04')` → `2 - 4 September 2026`; `fc_date_id('2026-08-30','2026-09-02')` → `30 Agustus - 2 September 2026`.
+- [x] All class names are BEM.
 
 ## Log
+- 2026-12-08 dispatcher: started
+- 2026-12-08 dispatcher: done. Scaffold, tokens, helpers and base blocks; header.php/footer.php are minimal stubs for task 03 (which should also override focus ring colour on navy footer).

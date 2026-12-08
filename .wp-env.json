@@ -1,0 +1,13 @@
+{
+  "phpVersion": "8.2",
+  "testsEnvironment": false,
+  "mappings": {
+    "wp-content/themes/fresh-consultant-theme": "."
+  },
+  "config": {
+    "WP_DEBUG": true
+  },
+  "lifecycleScripts": {
+    "afterStart": "wp-env run cli wp theme activate fresh-consultant-theme && wp-env run cli wp rewrite structure \"/%postname%/\" --hard"
+  }
+}

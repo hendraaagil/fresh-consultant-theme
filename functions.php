@@ -1,0 +1,140 @@
+<?php
+/**
+ * Theme setup, assets and shared helpers.
+ *
+ * @package fresh-consultant-theme
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+foreach ( array( 'pelatihan', 'forms', 'seed' ) as $fc_inc ) {
+	if ( file_exists( __DIR__ . "/inc/{$fc_inc}.php" ) ) {
+		require __DIR__ . "/inc/{$fc_inc}.php";
+	}
+}
+
+function fc_setup() {
+	add_theme_support( 'title-tag' );
+	add_theme_support( 'post-thumbnails' );
+	add_theme_support( 'html5', array( 'search-form', 'comment-form', 'comment-list', 'gallery', 'caption', 'style', 'script' ) );
+	register_nav_menus(
+		array(
+			'primary' => 'Menu Utama',
+			'footer'  => 'Menu Footer',
+		)
+	);
+}
+add_action( 'after_setup_theme', 'fc_setup' );
+
+function fc_assets() {
+	$dir = get_template_directory();
+	$uri = get_template_directory_uri();
+
+	// Version must be null: a ?ver= arg would collapse the repeated `family` parameters.
+	wp_enqueue_style( 'fc-fonts', 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@500;600;700&display=swap', array(), null );
+	wp_enqueue_style( 'fc-style', get_stylesheet_uri(), array( 'fc-fonts' ), (string) filemtime( $dir . '/style.css' ) );
+	wp_enqueue_script(
+		'fc-main',
+		$uri . '/assets/js/main.js',
+		array(),
+		(string) filemtime( $dir . '/assets/js/main.js' ),
+		array(
+			'strategy'  => 'defer',
+			'in_footer' => false,
+		)
+	);
+	wp_localize_script( 'fc-main', 'fcData', array( 'ajaxUrl' => admin_url( 'admin-ajax.php' ) ) );
+}
+add_action( 'wp_enqueue_scripts', 'fc_assets' );
+
+function fc_resource_hints( $urls, $relation_type ) {
+	if ( 'preconnect' === $relation_type ) {
+		$urls[] = 'https://fonts.googleapis.com';
+		$urls[] = array(
+			'href'        => 'https://fonts.gstatic.com',
+			'crossorigin' => 'anonymous',
+		);
+	}
+	return $urls;
+}
+add_filter( 'wp_resource_hints', 'fc_resource_hints', 10, 2 );
+
+/**
+ * Inline SVG icon (24px grid, stroke follows the text color). Decorative: label the parent control.
+ *
+ * @param string $name  Icon name.
+ * @param string $class Extra class(es).
+ * @return string Safe SVG markup, or '' for an unknown name.
+ */
+function fc_icon( $name, $class = '' ) {
+	$paths = array(
+		'search'        => '<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>',
+		'chevron-down'  => '<path d="m6 9 6 6 6-6"/>',
+		'chevron-left'  => '<path d="m15 18-6-6 6-6"/>',
+		'chevron-right' => '<path d="m9 18 6-6-6-6"/>',
+		'calendar'      => '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/>',
+		'map-pin'       => '<path d="M19 10c0 5-7 11-7 11s-7-6-7-11a7 7 0 0 1 14 0Z"/><circle cx="12" cy="10" r="2.5"/>',
+		'book'          => '<path d="M5 19.5v-15A1.5 1.5 0 0 1 6.5 3H19v18H6.5a1.5 1.5 0 0 1 0-3H19"/>',
+		'badge-check'   => '<path d="M21 12a9 9 0 1 1-5-8"/><path d="m8 11 4 4 9-9"/>',
+		'menu'          => '<path d="M4 6h16M4 12h16M4 18h16"/>',
+		'x'             => '<path d="M6 6l12 12M18 6 6 18"/>',
+		'alert'         => '<circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 17h.01"/>',
+		'check'         => '<path d="m5 12 5 5 9-10"/>',
+	);
+
+	if ( ! isset( $paths[ $name ] ) ) {
+		return '';
+	}
+
+	return sprintf(
+		'<svg class="%s" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">%s</svg>',
+		esc_attr( trim( 'icon ' . $class ) ),
+		$paths[ $name ]
+	);
+}
+
+/**
+ * URL of a file in assets/img/. Escape with esc_url() on output.
+ *
+ * @param string $file File name.
+ * @return string
+ */
+function fc_img( $file ) {
+	return get_template_directory_uri() . '/assets/img/' . $file;
+}
+
+/**
+ * Indonesian date or date range, e.g. "2 - 4 September 2026".
+ *
+ * @param string $start Y-m-d.
+ * @param string $end   Optional Y-m-d.
+ * @return string Plain text; '' when $start is not a valid date.
+ */
+function fc_date_id( $start, $end = '' ) {
+	$months = array( 1 => 'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember' );
+	$parse  = static function ( $value ) {
+		$date = DateTimeImmutable::createFromFormat( '!Y-m-d', (string) $value );
+		return $date && $date->format( 'Y-m-d' ) === $value ? $date : null;
+	};
+	$full   = static fn( $date ) => $date->format( 'j ' ) . $months[ (int) $date->format( 'n' ) ] . $date->format( ' Y' );
+
+	$from = $parse( $start );
+	if ( ! $from ) {
+		return '';
+	}
+
+	$to = $parse( $end );
+	if ( ! $to || $to <= $from ) {
+		return $full( $from );
+	}
+
+	if ( $from->format( 'Y-m' ) === $to->format( 'Y-m' ) ) {
+		$head = $from->format( 'j' );
+	} elseif ( $from->format( 'Y' ) === $to->format( 'Y' ) ) {
+		$head = $from->format( 'j ' ) . $months[ (int) $from->format( 'n' ) ];
+	} else {
+		$head = $full( $from );
+	}
+
+	return $head . ' - ' . $full( $to );
+}
