@@ -220,8 +220,14 @@ function fc_nav_link_attributes( $atts, $item, $args, $depth ) {
 	if ( empty( $args->bem ) ) {
 		return $atts;
 	}
-	$base          = $args->bem . ( $depth ? '__sublink' : '__link' );
-	$atts['class'] = $base . ( $item->current || $item->current_item_ancestor ? " {$base}--current" : '' );
+	$base    = $args->bem . ( $depth ? '__sublink' : '__link' );
+	$current = $item->current || $item->current_item_ancestor;
+	// Core marks every anchor into the current page as current, so submenu anchors never are.
+	if ( $depth && str_contains( $item->url, '#' ) ) {
+		$current = false;
+		unset( $atts['aria-current'] );
+	}
+	$atts['class'] = $base . ( $current ? " {$base}--current" : '' );
 	return $atts;
 }
 add_filter( 'nav_menu_link_attributes', 'fc_nav_link_attributes', 10, 4 );

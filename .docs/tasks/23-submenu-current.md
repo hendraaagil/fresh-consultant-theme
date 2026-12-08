@@ -1,7 +1,7 @@
 ---
 id: "23"
 title: Remove active state from Pelatihan dropdown items
-status: todo
+status: done
 agent: executor
 depends_on: []
 ---
@@ -22,7 +22,9 @@ depends_on: []
 
 ## Acceptance criteria
 
-- [ ] On `/pelatihan/` (desktop dropdown and mobile menu) neither item is styled or marked as current.
-- [ ] "Pelatihan" is still highlighted there.
+- [x] On `/pelatihan/` (desktop dropdown and mobile menu) neither item is styled or marked as current.
+- [x] "Pelatihan" is still highlighted there.
 
 ## Log
+- 2026-12-08 dispatcher: started
+- 2026-12-08 dispatcher: done. Anchor sublinks get no current class or aria-current; layout.css needed no change.
