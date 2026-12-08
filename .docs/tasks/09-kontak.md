@@ -1,7 +1,7 @@
 ---
 id: "09"
 title: Kontak multi-step page (Design 1.3)
-status: todo
+status: done
 agent: executor
 depends_on: ["03", "05", "06"]
 ---
@@ -29,9 +29,11 @@ depends_on: ["03", "05", "06"]
 
 ## Acceptance criteria
 
-- [ ] Visual parity with Design 1.3 at 1440px (step 1).
-- [ ] Cannot advance with an invalid step; errors are shown inline on that step only.
-- [ ] Back/forward keeps entered values; final submit creates a `pendaftaran` post with all 3 steps' data.
-- [ ] 375px: usable, no overflow.
+- [x] Visual parity with Design 1.3 at 1440px (step 1).
+- [x] Cannot advance with an invalid step; errors are shown inline on that step only.
+- [x] Back/forward keeps entered values; final submit creates a `pendaftaran` post with all 3 steps' data.
+- [x] 375px: usable, no overflow.
 
 ## Log
+- 2026-12-08 dispatcher: started
+- 2026-12-08 dispatcher: done. 3-step Kontak form with step validation, server-error step jump and no-JS fallback. Note: no-JS error redirect loses input (task 05 behaviour); Metode select arrow sits tight to the pill edge.

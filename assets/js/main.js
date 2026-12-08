@@ -251,3 +251,71 @@
   document.fonts.ready.then(place);
   observe();
 })();
+
+/* register: step controller of the Kontak form */
+(() => {
+  'use strict';
+
+  const root = document.querySelector('.register');
+  const form = root?.querySelector('form[data-fc-form]');
+  if (!form) return;
+
+  const steps = [...form.querySelectorAll('.register__step')];
+  const bars = form.querySelectorAll('.register__bar');
+  const count = form.querySelector('.register__count');
+  const name = form.querySelector('.register__name');
+  const prev = form.querySelector('.register__button--prev');
+  const next = form.querySelector('.register__button--next');
+  const submit = form.querySelector('.register__button--submit');
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const last = steps.length - 1;
+  let current = 0;
+
+  const render = () => {
+    steps.forEach((step, i) => { step.hidden = i !== current; });
+    bars.forEach((bar, i) => bar.classList.toggle('register__bar--filled', i <= current));
+    count.textContent = `Langkah ${current + 1} dari ${steps.length}`;
+    name.textContent = steps[current].dataset.caption;
+    prev.hidden = current === 0;
+    next.hidden = current === last;
+    submit.hidden = current !== last;
+  };
+
+  const go = (index) => {
+    current = index;
+    const focusTitle = () => steps[current].querySelector('.register__step-title').focus();
+    if (reduced.matches || !document.startViewTransition) {
+      steps[current].classList.add('register__step--enter');
+      render();
+      focusTitle();
+      return;
+    }
+    document.startViewTransition(render).updateCallbackDone.then(focusTitle);
+  };
+
+  const advance = () => {
+    if (window.fcValidateFields(steps[current].querySelectorAll('.form__control'))) go(current + 1);
+  };
+
+  next.addEventListener('click', advance);
+  prev.addEventListener('click', () => go(current - 1));
+
+  // Enter would submit the whole form: before the last step it means "Selanjutnya".
+  form.addEventListener('keydown', (event) => {
+    if (event.key !== 'Enter' || event.isComposing || current === last || !event.target.matches('input.form__control')) return;
+    event.preventDefault();
+    if (!event.repeat) advance();
+  });
+
+  // An invalid field (server errors included) is about to be focused: show its step right away.
+  form.addEventListener('fc:invalid', (event) => {
+    const index = steps.indexOf(event.target.closest('.register__step'));
+    if (index === current) return;
+    current = index;
+    render();
+  });
+
+  root.classList.add('register--steps');
+  form.querySelector('.register__progress').hidden = false;
+  render();
+})();
