@@ -1,7 +1,7 @@
 ---
 id: "21"
 title: Set local site name
-status: todo
+status: done
 agent: executor
 depends_on: []
 ---
@@ -21,7 +21,9 @@ Local page titles end in "Fresh Consultant" instead of the default `fresh-consul
 
 ## Acceptance criteria
 
-- [ ] After `npm start`, `npm run wp -- option get blogname` returns `Fresh Consultant`.
-- [ ] `/pelatihan/` `<title>` ends in "Fresh Consultant".
+- [x] After `npm start`, `npm run wp -- option get blogname` returns `Fresh Consultant`.
+- [x] `/pelatihan/` `<title>` ends in "Fresh Consultant".
 
 ## Log
+- 2026-12-08 dispatcher: started
+- 2026-12-08 dispatcher: done. afterStart sets local blogname to "Fresh Consultant"; ran before task 20 so its docs cover this step.
