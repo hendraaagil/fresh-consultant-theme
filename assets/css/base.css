@@ -97,7 +97,12 @@ html {
   scroll-behavior: smooth;
 }
 
+/* Footer stays at the viewport bottom on short pages: <main> takes the free space. */
 body {
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100vh - var(--wp-admin--admin-bar--height, 0px));
+  min-height: calc(100dvh - var(--wp-admin--admin-bar--height, 0px));
   margin: 0;
   background: var(--color-bg);
   color: var(--color-text);
@@ -105,6 +110,10 @@ body {
   font-size: var(--fs-body);
   line-height: var(--lh-body);
   overflow-wrap: break-word;
+}
+
+main {
+  flex: 1;
 }
 
 h1,
