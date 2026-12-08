@@ -20,7 +20,7 @@ $fc_date   = fc_date_id( $fc_start );
 		<?php endif; ?>
 	</div>
 	<div class="training-card__body">
-		<h3 class="training-card__title"><?php the_title(); ?></h3>
+		<h3 class="training-card__title" style="view-transition-name: pelatihan-title-<?php echo (int) $fc_id; ?>"><?php the_title(); ?></h3>
 		<?php if ( $fc_meta ) : ?>
 			<p class="training-card__meta">
 				<?php foreach ( $fc_meta as $fc_item ) : ?>

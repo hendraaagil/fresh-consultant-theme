@@ -331,18 +331,18 @@
 })();
 
 /*
- * training-card: during a page transition only the thumbnail of the card being
- * opened (or returned from) keeps its view-transition-name. A named image is
- * lifted out of the page, which would cover its badge and leave it behind the slide.
+ * training-card: during a page transition only the thumbnail and title of the card
+ * being opened (or returned from) keep their view-transition-name. A named element is
+ * lifted out of the page, which would cover the badge and leave it behind the slide.
  */
 (() => {
   'use strict';
 
   const keepOnly = (url) => {
-    document.querySelectorAll('.training-card__img').forEach((img) => {
-      img.dataset.transitionName ||= img.style.viewTransitionName;
-      const paired = img.closest('a').href === url?.split('#')[0];
-      img.style.viewTransitionName = paired ? img.dataset.transitionName : 'none';
+    document.querySelectorAll('.training-card__img, .training-card__title').forEach((el) => {
+      el.dataset.transitionName ||= el.style.viewTransitionName;
+      const paired = el.closest('a').href === url?.split('#')[0];
+      el.style.viewTransitionName = paired ? el.dataset.transitionName : 'none';
     });
   };
 

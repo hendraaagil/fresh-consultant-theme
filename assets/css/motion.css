@@ -15,6 +15,13 @@
   view-transition-class: pelatihan;
 }
 
+/* fit-content: the snapshot hugs the text, not the empty rest of the column. */
+.training-card__title,
+.training-hero__title {
+  view-transition-class: pelatihan-title;
+  width: fit-content;
+}
+
 /* The morphing image passes under the header. */
 ::view-transition-group(site-header) {
   z-index: 1;
@@ -48,6 +55,14 @@
 ::view-transition-new(.pelatihan) {
   height: 100%;
   object-fit: cover;
+}
+
+/* Card and hero titles differ in size and line count: scale uniformly, never stretch. */
+::view-transition-old(.pelatihan-title),
+::view-transition-new(.pelatihan-title) {
+  height: 100%;
+  object-fit: contain;
+  object-position: left top;
 }
 
 @keyframes page-out {

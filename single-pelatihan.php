@@ -43,7 +43,7 @@ while ( have_posts() ) :
 	<div class="training-hero">
 		<div class="training-hero__inner container">
 			<div class="training-hero__body">
-				<h1 class="training-hero__title"><?php the_title(); ?></h1>
+				<h1 class="training-hero__title" style="view-transition-name: pelatihan-title-<?php echo (int) $fc_id; ?>"><?php the_title(); ?></h1>
 				<?php if ( $fc_note ) : ?>
 					<p class="training-hero__note">
 						<?php echo fc_icon( 'badge-check', 'training-hero__note-icon' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>

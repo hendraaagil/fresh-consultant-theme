@@ -1,7 +1,7 @@
 ---
 id: "25"
 title: Morph training title in list to detail view transition
-status: todo
+status: done
 agent: executor
 depends_on: []
 ---
@@ -25,8 +25,10 @@ Navigating from a training card to its detail page morphs the title as well as t
 
 ## Acceptance criteria
 
-- [ ] Chrome: list → detail morphs image and title, without visible distortion (check with slowed animations).
-- [ ] Related card → another detail page also morphs both.
-- [ ] No console errors (a duplicate name would abort the transition).
+- [x] Chrome: list → detail morphs image and title, without visible distortion (check with slowed animations).
+- [x] Related card → another detail page also morphs both.
+- [x] No console errors (a duplicate name would abort the transition).
 
 ## Log
+- 2026-12-08 dispatcher: started
+- 2026-12-08 dispatcher: done. Card title and detail h1 morph with uniform scaling; also edited assets/js/main.js (outside Scope) so only the paired card title keeps its name. Open: existing pagereveal timing race in main.js, not fixed.
