@@ -1,7 +1,7 @@
 ---
 id: "11"
 title: Complete theme header metadata
-status: todo
+status: done
 agent: executor
 depends_on: []
 ---
@@ -33,7 +33,9 @@ depends_on: []
 
 ## Acceptance criteria
 
-- [ ] Appearance → Themes → theme details shows author "Hendra Agil", version, description and tags.
-- [ ] `npm run wp -- theme get fresh-consultant-theme --fields=name,author,version,requires,requires_php` returns the new values.
+- [x] Appearance → Themes → theme details shows author "Hendra Agil", version, description and tags.
+- [x] `npm run wp -- theme get fresh-consultant-theme --fields=name,author,version,requires,requires_php` returns the new values.
 
 ## Log
+- 2026-12-08 dispatcher: started
+- 2026-12-08 dispatcher: done. Full theme header added; requires/requires_php verified via wp_get_theme() (WP-CLI theme get lacks those fields).

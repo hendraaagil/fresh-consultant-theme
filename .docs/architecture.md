@@ -30,6 +30,12 @@ pretty permalinks (`/%postname%/`). On first page load after activation the them
 | `/pelatihan/<slug>/` | Pelatihan detail         |
 | `/kontak/`           | Kontak (multi-step form) |
 
+### Theme metadata
+
+The theme header at the top of `style.css` is the source of the version, requirements and license. `Requires at least`
+is 6.3 (the `strategy` argument of `wp_enqueue_script()`); raise it when a newer API is used. `Text Domain` must equal
+the theme folder name (`fresh-consultant-theme`).
+
 ---
 
 ## 2. Design tokens
