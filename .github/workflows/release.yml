@@ -1,0 +1,62 @@
+name: Release
+
+on:
+  push:
+    tags: ['*']
+
+permissions:
+  contents: write
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Build theme zip
+        run: |
+          version=${GITHUB_REF_NAME#v}
+          if [[ ! $version =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "::error::Tag '$GITHUB_REF_NAME' is not a version. Use X.Y.Z or vX.Y.Z."
+            exit 1
+          fi
+          theme=fresh-consultant-theme
+          zip=$theme-$version.zip
+
+          mkdir -p "build/$theme"
+          rsync -a --exclude-from=.distignore ./ "build/$theme/"
+          sed -i "s/^Version:.*/Version: $version/" "build/$theme/style.css"
+          (cd build && zip -qr "../$zip" "$theme")
+
+          # Sanity check what is actually inside the zip.
+          unzip -q "$zip" -d build/check
+          for file in style.css functions.php index.php screenshot.png; do
+            if [[ ! -f build/check/$theme/$file ]]; then
+              echo "::error::$theme/$file is missing from $zip"
+              exit 1
+            fi
+          done
+          while IFS= read -r pattern; do
+            found=$(find build/check -name "$pattern")
+            if [[ -n $found ]]; then
+              echo "::error::Files matching '$pattern' in $zip: $found"
+              exit 1
+            fi
+          done < .distignore
+          grep -qx "Version: $version" "build/check/$theme/style.css"
+          unzip -l "$zip"
+
+      - name: Publish release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          zip=fresh-consultant-theme-${GITHUB_REF_NAME#v}.zip
+          if gh release view "$GITHUB_REF_NAME" > /dev/null 2>&1; then
+            gh release upload "$GITHUB_REF_NAME" "$zip" --clobber
+          else
+            gh release create "$GITHUB_REF_NAME" "$zip" --title "$GITHUB_REF_NAME" --generate-notes
+          fi

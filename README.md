@@ -32,6 +32,20 @@ Requires PHP 8.2+.
 
 Form submissions appear under **Pendaftaran** in wp-admin and are emailed to the site admin address (email needs a working mail setup; wp-env has none).
 
+## Release
+
+Push a version tag (`X.Y.Z` or `vX.Y.Z`):
+
+```bash
+git tag v1.0.1 && git push origin v1.0.1
+```
+
+Or on GitHub: Releases > Draft a new release > create a new tag > Publish release.
+
+The **Release** workflow attaches `fresh-consultant-theme-<version>.zip` to that tag's release on the repository's Releases page, usually within a minute (follow it under Actions). The version in the zip's `style.css` comes from the tag; the repository file is not changed.
+
+To install, download that zip (not "Source code"), then in wp-admin go to Appearance > Themes > Add New Theme > Upload Theme, install and activate. Then set permalinks to **Post name** and note the demo content warning above.
+
 ## Docs
 
 Design tokens, structure and behaviour: [`.docs/architecture.md`](.docs/architecture.md).

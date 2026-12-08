@@ -1,7 +1,7 @@
 ---
 id: "16"
 title: GitHub Action to release an installable theme zip on tag
-status: todo
+status: done
 agent: executor
 depends_on: ["11", "12", "14", "15"]
 ---
@@ -32,9 +32,11 @@ Every tag pushed to GitHub (from the CLI or created on github.com) builds `fresh
 
 ## Acceptance criteria
 
-- [ ] Workflow YAML is valid (`actionlint` if available, otherwise a careful review) and uses only `actions/checkout` plus shell/`gh`.
-- [ ] Running the build steps locally in bash with version `1.0.0`, in a scratch directory outside the repo, produces a zip whose listing (`unzip -l`) contains only theme files under `fresh-consultant-theme/`. Paste the listing in the report.
-- [ ] The extracted zip passes `php -l` on every PHP file and its `style.css` shows `Version: 1.0.0`. **Do not** `wp theme install` it into wp-env: the theme folder there is the mounted repo, and `--force` would overwrite the working tree.
-- [ ] Nothing is pushed or tagged by the agent. The user triggers the first real run.
+- [x] Workflow YAML is valid (`actionlint` if available, otherwise a careful review) and uses only `actions/checkout` plus shell/`gh`.
+- [x] Running the build steps locally in bash with version `1.0.0`, in a scratch directory outside the repo, produces a zip whose listing (`unzip -l`) contains only theme files under `fresh-consultant-theme/`. Paste the listing in the report.
+- [x] The extracted zip passes `php -l` on every PHP file and its `style.css` shows `Version: 1.0.0`. **Do not** `wp theme install` it into wp-env: the theme folder there is the mounted repo, and `--force` would overwrite the working tree.
+- [x] Nothing is pushed or tagged by the agent. The user triggers the first real run.
 
 ## Log
+- 2026-12-08 dispatcher: started
+- 2026-12-08 dispatcher: done. Added tag-triggered release workflow, .distignore and README section; real gh release calls untested until first tag.
