@@ -138,3 +138,63 @@ function fc_date_id( $start, $end = '' ) {
 
 	return $head . ' - ' . $full( $to );
 }
+
+/** Transparent header over the hero (site-header--overlay). */
+function fc_body_class( $classes ) {
+	if ( is_post_type_archive( 'pelatihan' ) ) {
+		$classes[] = 'has-hero';
+	}
+	return $classes;
+}
+add_filter( 'body_class', 'fc_body_class' );
+
+/*
+ * Menu markup as BEM. Only menus that pass a `bem` => '<block>' argument to
+ * wp_nav_menu() are touched.
+ */
+function fc_nav_item_class( $classes, $item, $args, $depth ) {
+	if ( empty( $args->bem ) ) {
+		return $classes;
+	}
+	$base = $args->bem . ( $depth ? '__subitem' : '__item' );
+	$bem  = array( $base );
+	if ( in_array( 'menu-item-has-children', $classes, true ) ) {
+		$bem[] = $base . '--has-children';
+	}
+	return $bem;
+}
+add_filter( 'nav_menu_css_class', 'fc_nav_item_class', 10, 4 );
+
+function fc_nav_item_id( $id, $item, $args ) {
+	return empty( $args->bem ) ? $id : '';
+}
+add_filter( 'nav_menu_item_id', 'fc_nav_item_id', 10, 3 );
+
+function fc_nav_link_attributes( $atts, $item, $args, $depth ) {
+	if ( empty( $args->bem ) ) {
+		return $atts;
+	}
+	$base          = $args->bem . ( $depth ? '__sublink' : '__link' );
+	$atts['class'] = $base . ( $item->current || $item->current_item_ancestor ? " {$base}--current" : '' );
+	return $atts;
+}
+add_filter( 'nav_menu_link_attributes', 'fc_nav_link_attributes', 10, 4 );
+
+function fc_nav_submenu_class( $classes, $args ) {
+	return empty( $args->bem ) ? $classes : array( $args->bem . '__submenu' );
+}
+add_filter( 'nav_menu_submenu_css_class', 'fc_nav_submenu_class', 10, 2 );
+
+/** Submenu toggle button, placed between the link and its submenu. */
+function fc_nav_toggle( $output, $item, $depth, $args ) {
+	if ( empty( $args->bem ) || ! in_array( 'menu-item-has-children', (array) $item->classes, true ) || 1 === (int) $args->depth ) {
+		return $output;
+	}
+	return $output . sprintf(
+		'<button type="button" class="%s" aria-expanded="false" aria-label="%s">%s</button>',
+		esc_attr( $args->bem . '__toggle' ),
+		esc_attr( 'Submenu ' . wp_strip_all_tags( $item->title ) ),
+		fc_icon( 'chevron-down' )
+	);
+}
+add_filter( 'walker_nav_menu_start_el', 'fc_nav_toggle', 10, 4 );

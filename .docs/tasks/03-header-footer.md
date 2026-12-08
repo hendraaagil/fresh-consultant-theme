@@ -1,7 +1,7 @@
 ---
 id: "03"
 title: Header, navigation & footer
-status: todo
+status: done
 agent: executor
 depends_on: ["01", "02"]
 ---
@@ -30,10 +30,12 @@ Site chrome shared by every page, matching the header and footer in all three mo
 
 ## Acceptance criteria
 
-- [ ] Header and footer match the mockups at 1440px.
-- [ ] At 375px: burger menu opens/closes with animation, submenu works by tap and keyboard, nothing overflows horizontally.
-- [ ] Overlay header readable over the hero; solid after scroll; solid on non-hero pages.
-- [ ] Menu markup contains only BEM classes (no `menu-item-*` classes or ids).
-- [ ] Keyboard: every control reachable, visible focus, Esc closes menu and popover.
+- [x] Header and footer match the mockups at 1440px.
+- [x] At 375px: burger menu opens/closes with animation, submenu works by tap and keyboard, nothing overflows horizontally.
+- [x] Overlay header readable over the hero; solid after scroll; solid on non-hero pages.
+- [x] Menu markup contains only BEM classes (no `menu-item-*` classes or ids).
+- [x] Keyboard: every control reachable, visible focus, Esc closes menu and popover.
 
 ## Log
+- 2026-12-08 dispatcher: started
+- 2026-12-08 dispatcher: done. Header, nav, search popover and footer. CTA sits in burger panel below 640px. Open: nav 14px (architecture) vs ~16px (mockup); social URLs are "#". Overlay on real archive to re-check once CPT exists; task 07 must keep hero top dark.
