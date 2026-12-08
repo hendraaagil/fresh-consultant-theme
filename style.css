@@ -67,6 +67,7 @@ Text Domain: fresh-consultant-theme
   --shadow-card-hover: 0 12px 32px rgb(20 27 52 / .14);
 
   --header-h: 72px;
+  --tabs-h: 54px;
   --container: 1280px;
   --gutter: 16px;
 
@@ -1529,6 +1530,12 @@ body:has(.site-header--open) {
   scroll-margin-top: calc(var(--header-h) + var(--space-12));
 }
 
+/* The detail page also has the sticky tabs to clear. */
+.form--detail,
+.form--detail :where(.form__control) {
+  scroll-margin-top: calc(var(--header-h) + var(--tabs-h) + var(--space-8));
+}
+
 .form__control::placeholder {
   color: var(--color-muted);
 }
@@ -1661,6 +1668,483 @@ textarea.form__control:not([rows="1"]) {
 }
 
 /* ==========================================================================
+   training-hero
+   ========================================================================== */
+
+.training-hero {
+  padding-block: var(--space-8);
+  border-bottom: 1px solid var(--color-border);
+  background: var(--color-surface);
+}
+
+.training-hero__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-8);
+}
+
+.training-hero__title {
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.training-hero__note {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-bottom: var(--space-6);
+  padding: var(--space-3);
+  border-radius: var(--radius-sm);
+  background: var(--color-primary-light);
+  color: var(--color-primary);
+  font-family: var(--font-heading);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+}
+
+.training-hero__note-icon {
+  font-size: 1rem;
+}
+
+.training-hero__cta {
+  min-height: var(--space-12);
+  padding-inline: var(--space-4);
+}
+
+.training-hero__img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 41 / 30;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  object-fit: cover;
+}
+
+@media (min-width: 1024px) {
+  .training-hero {
+    padding-block: calc(var(--space-24) + var(--space-2)) var(--space-6);
+  }
+
+  .training-hero__inner {
+    grid-template-columns: minmax(0, 740fr) minmax(0, 492fr);
+    gap: var(--space-12);
+  }
+
+  .training-hero__title {
+    margin-bottom: var(--space-7);
+  }
+}
+
+/* ==========================================================================
+   info-bar
+   ========================================================================== */
+
+.info-bar {
+  padding-block: var(--space-7);
+  border-bottom: 1px solid var(--color-border);
+  background: var(--color-bg);
+  color: var(--color-ink);
+  font-size: var(--fs-sm);
+}
+
+.info-bar__list {
+  display: grid;
+  gap: var(--space-3);
+  margin-block: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.info-bar__item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.info-bar__icon {
+  font-size: 1rem;
+}
+
+@media (min-width: 768px) {
+  .info-bar__list {
+    grid-auto-columns: minmax(0, 200px);
+    grid-auto-flow: column;
+    gap: var(--space-4);
+  }
+
+  .info-bar__item {
+    flex-direction: column;
+    gap: var(--space-2);
+    text-align: center;
+  }
+}
+
+/* ==========================================================================
+   tabs
+   ========================================================================== */
+
+.tabs {
+  position: sticky;
+  top: var(--header-h);
+  z-index: 50;
+  border-bottom: 1px solid var(--color-border);
+  background: var(--color-surface);
+}
+
+/* Swipeable on narrow screens; the 4px padding keeps the focus ring unclipped. */
+.tabs__list {
+  position: relative;
+  display: flex;
+  gap: var(--space-5);
+  height: calc(var(--tabs-h) - 1px);
+  margin: 0;
+  padding: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  list-style: none;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+}
+
+.tabs__link {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  padding-inline: var(--space-1);
+  color: var(--color-ink);
+  font-family: var(--font-heading);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  outline-offset: -2px;
+  transition: color var(--dur-fast) var(--ease);
+}
+
+.tabs__link:hover,
+.tabs__link[aria-current="true"] {
+  color: var(--color-primary);
+}
+
+/* Width and position are set by main.js. */
+.tabs__indicator {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--color-primary);
+  transition:
+    transform var(--dur) var(--ease),
+    width var(--dur) var(--ease);
+}
+
+@media (min-width: 640px) {
+  .tabs {
+    top: calc(var(--header-h) + var(--wp-admin--admin-bar--height, 0px));
+  }
+}
+
+/* ==========================================================================
+   training-layout
+   ========================================================================== */
+
+.training-layout {
+  background: var(--color-surface);
+}
+
+.training-layout__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-12) var(--space-8);
+  padding-block: var(--space-10) var(--space-12);
+}
+
+.training-layout__main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: var(--space-12);
+}
+
+.training-layout__aside {
+  scroll-margin-top: calc(var(--header-h) + var(--tabs-h) + var(--space-4));
+}
+
+.training-layout__submit {
+  min-height: var(--space-12);
+  margin-top: var(--space-3);
+}
+
+@media (min-width: 1024px) {
+  .training-layout__grid {
+    grid-template-columns: minmax(0, 1fr) 406px;
+    padding-block: var(--space-16);
+  }
+
+  /* Scrolls on its own when the viewport is shorter than the form. */
+  .training-layout__card {
+    --card-top: calc(var(--header-h) + var(--tabs-h) + var(--space-6) + var(--wp-admin--admin-bar--height, 0px));
+
+    position: sticky;
+    top: var(--card-top);
+    max-height: calc(100vh - var(--card-top) - var(--space-4));
+    overflow-y: auto;
+    padding: var(--space-7);
+  }
+}
+
+/* ==========================================================================
+   content-section
+   ========================================================================== */
+
+.content-section {
+  scroll-margin-top: calc(var(--header-h) + var(--tabs-h) + var(--space-4));
+}
+
+.content-section__title {
+  margin-bottom: var(--space-6);
+}
+
+@media (min-width: 1024px) {
+  .content-section__title {
+    margin-bottom: var(--space-8);
+  }
+
+  .content-section__title--tight {
+    margin-bottom: var(--space-6);
+  }
+}
+
+/* ==========================================================================
+   accordion
+   ========================================================================== */
+
+.accordion {
+  overflow: clip;
+  border-radius: var(--radius-md);
+  background: var(--color-bg);
+  interpolate-size: allow-keywords;
+}
+
+.accordion + .accordion {
+  margin-top: var(--space-4);
+}
+
+/* Height animation where supported; elsewhere it just toggles. */
+.accordion::details-content {
+  height: 0;
+  overflow: clip;
+  transition:
+    height var(--dur) var(--ease),
+    content-visibility var(--dur) allow-discrete;
+}
+
+.accordion[open]::details-content {
+  height: auto;
+}
+
+.accordion__summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  min-height: 60px;
+  padding: var(--space-3) var(--space-5);
+  background: color-mix(in srgb, var(--color-primary-light) 55%, var(--color-bg));
+  color: var(--color-ink);
+  list-style: none;
+  cursor: pointer;
+  outline-offset: -2px;
+}
+
+.accordion__summary::-webkit-details-marker {
+  display: none;
+}
+
+.accordion__title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.accordion__chevron {
+  transition: transform var(--dur) var(--ease);
+}
+
+[open] > * > .accordion__chevron {
+  transform: rotate(180deg);
+}
+
+/* ==========================================================================
+   check-list
+   ========================================================================== */
+
+.check-list {
+  margin: 0;
+  padding: var(--space-3) var(--space-5);
+  color: var(--color-ink);
+  font-size: var(--fs-sm);
+  list-style: none;
+}
+
+.check-list--card {
+  border-radius: var(--radius-md);
+  background: var(--color-bg);
+}
+
+.check-list__item {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding-block: var(--space-3);
+  overflow-wrap: anywhere;
+}
+
+.check-list__item + .check-list__item {
+  border-top: 1px solid var(--color-border);
+}
+
+.check-list__icon {
+  margin-top: 1px;
+  font-size: 1rem;
+}
+
+/* ==========================================================================
+   schedule-table
+   ========================================================================== */
+
+/* Mobile: one card per row, label / value pairs. A real table from sm. */
+.schedule-table,
+.schedule-table__body,
+.schedule-table__row {
+  display: block;
+  width: 100%;
+  margin: 0;
+}
+
+.schedule-table {
+  font-size: var(--fs-sm);
+  text-align: left;
+}
+
+.schedule-table__head {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.schedule-table__row {
+  padding: var(--space-2) var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+}
+
+.schedule-table__row + .schedule-table__row {
+  margin-top: var(--space-3);
+}
+
+.schedule-table__cell {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: var(--space-2) 0;
+  overflow-wrap: anywhere;
+  text-align: right;
+}
+
+.schedule-table__cell::before {
+  content: attr(data-label);
+  flex: none;
+  color: var(--color-ink);
+  font-weight: 600;
+  text-align: left;
+}
+
+.schedule-table__cell--date {
+  color: var(--color-ink);
+  font-weight: 600;
+}
+
+@media (min-width: 640px) {
+  .schedule-table {
+    display: table;
+    table-layout: fixed;
+    /* Gaps between head and rows; the margin cancels the outer ones. */
+    border-spacing: 0 var(--space-4);
+    margin-block: calc(-1 * var(--space-4));
+  }
+
+  .schedule-table__head {
+    display: table-header-group;
+    position: static;
+    width: auto;
+    height: auto;
+    clip-path: none;
+  }
+
+  .schedule-table__heading {
+    height: 45px;
+    padding: var(--space-2) var(--space-6);
+    background: var(--color-ink);
+    color: var(--color-surface);
+    font-family: var(--font-heading);
+    font-weight: 600;
+    text-align: left;
+  }
+
+  .schedule-table__heading:first-child {
+    width: 44.5%;
+    border-radius: var(--radius-sm) 0 0 var(--radius-sm);
+  }
+
+  .schedule-table__heading:nth-child(2) {
+    width: 31%;
+    padding-left: var(--space-1);
+  }
+
+  .schedule-table__heading:last-child {
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    padding-left: var(--space-1);
+  }
+
+  .schedule-table__body {
+    display: table-row-group;
+  }
+
+  .schedule-table__row {
+    display: table-row;
+  }
+
+  .schedule-table__cell {
+    display: table-cell;
+    height: 56px;
+    padding: var(--space-2) var(--space-1);
+    border-block: 1px solid var(--color-border);
+    text-align: left;
+    vertical-align: middle;
+  }
+
+  .schedule-table__cell::before {
+    content: none;
+  }
+
+  .schedule-table__cell:first-child {
+    padding-left: var(--space-5);
+    border-left: 1px solid var(--color-border);
+    border-radius: var(--radius-sm) 0 0 var(--radius-sm);
+  }
+
+  .schedule-table__cell:last-child {
+    border-right: 1px solid var(--color-border);
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  }
+}
+
+/* ==========================================================================
    Reduced motion (keep last)
    ========================================================================== */
 
@@ -1681,5 +2165,10 @@ textarea.form__control:not([rows="1"]) {
   .training-card:hover,
   .training-card:hover .training-card__img {
     transform: none;
+  }
+
+  /* `*` does not reach it, and in a selector list it would void the rule where unsupported. */
+  .accordion::details-content {
+    transition: none;
   }
 }

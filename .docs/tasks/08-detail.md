@@ -1,7 +1,7 @@
 ---
 id: "08"
 title: Pelatihan detail page (Design 1.2)
-status: todo
+status: done
 agent: executor
 depends_on: ["05", "07"]
 ---
@@ -27,10 +27,12 @@ Single pelatihan page matching `.design/Design1.2.png`, including the registrati
 
 ## Acceptance criteria
 
-- [ ] Visual parity with Design 1.2 at 1440px.
-- [ ] Tabs highlight the section in view while scrolling; clicking scrolls to the heading without it hiding under the sticky bars.
-- [ ] Accordions open/close with animation; keyboard operable.
-- [ ] Form validates and submits (stores `pelatihan_id`).
-- [ ] 375px: single column, table readable, no overflow.
+- [x] Visual parity with Design 1.2 at 1440px.
+- [x] Tabs highlight the section in view while scrolling; clicking scrolls to the heading without it hiding under the sticky bars.
+- [x] Accordions open/close with animation; keyboard operable.
+- [x] Form validates and submits (stores `pelatihan_id`).
+- [x] 375px: single column, table readable, no overflow.
 
 ## Log
+- 2026-12-08 dispatcher: started
+- 2026-12-08 dispatcher: done. Detail page with hero, info bar, tabs, accordions, schedule, sticky form and related cards; forms.php now stores a validated pelatihan_id. Open: TKBT date (2-4 Sep) and schedule (12-16 Agu) conflict in the mockup itself.

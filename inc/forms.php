@@ -385,6 +385,12 @@ function fc_handle_submit() {
 		$lines[]               = $field['label'] . ': ' . ( '' === $values[ $name ] ? '-' : $values[ $name ] );
 		$meta[ "_fc_{$name}" ] = $values[ $name ];
 	}
+	// Hidden input, so untrusted: kept only when it names a published training.
+	$pelatihan_id = 'detail' === $form ? absint( fc_post( 'pelatihan_id' ) ) : 0;
+	if ( $pelatihan_id && 'pelatihan' === get_post_type( $pelatihan_id ) && 'publish' === get_post_status( $pelatihan_id ) ) {
+		$lines[]                  = "ID Pelatihan: {$pelatihan_id}";
+		$meta['_fc_pelatihan_id'] = $pelatihan_id;
+	}
 	$content = implode( "\n", $lines );
 
 	$post_id = wp_insert_post(

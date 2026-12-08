@@ -205,3 +205,49 @@
     });
   });
 })();
+
+/* tabs: scroll-spy, sliding indicator, active tab kept in view */
+(() => {
+  'use strict';
+
+  const tabs = document.querySelector('.tabs');
+  if (!tabs) return;
+
+  const list = tabs.querySelector('.tabs__list');
+  const indicator = tabs.querySelector('.tabs__indicator');
+  const links = [...tabs.querySelectorAll('.tabs__link')];
+  const sections = links.map((link) => document.getElementById(link.hash.slice(1)));
+  let active = links[0];
+  let observer;
+
+  const place = () => {
+    indicator.style.width = `${active.offsetWidth}px`;
+    indicator.style.transform = `translateX(${active.offsetLeft}px)`;
+  };
+
+  const activate = (link) => {
+    if (link === active) return;
+    active.removeAttribute('aria-current');
+    active = link;
+    active.setAttribute('aria-current', 'true');
+    place();
+    // Not scrollIntoView(): that would also move the page.
+    list.scrollTo({ left: active.offsetLeft - (list.clientWidth - active.offsetWidth) / 2 });
+  };
+
+  // A 1px line just below where an anchor jump puts a section: whatever crosses it is current.
+  const observe = () => {
+    observer?.disconnect();
+    const line = Math.round((parseFloat(getComputedStyle(tabs).top) || 0) + tabs.offsetHeight + 24);
+    observer = new IntersectionObserver((entries) => {
+      const hit = entries.find((entry) => entry.isIntersecting);
+      if (hit) activate(links[sections.indexOf(hit.target)]);
+    }, { rootMargin: `-${line}px 0px -${Math.max(0, window.innerHeight - line - 1)}px 0px` });
+    sections.forEach((section) => observer.observe(section));
+  };
+
+  new ResizeObserver(place).observe(list);
+  window.addEventListener('resize', observe);
+  document.fonts.ready.then(place);
+  observe();
+})();
