@@ -1,7 +1,7 @@
 ---
 id: "04"
 title: Pelatihan content model
-status: todo
+status: done
 agent: executor
 depends_on: ["01"]
 ---
@@ -30,9 +30,11 @@ Register the `pelatihan` content type and give editors a plain-WordPress UI for 
 
 ## Acceptance criteria
 
-- [ ] `/pelatihan/` and a single pelatihan URL resolve (no 404) after theme activation.
-- [ ] Meta box saves and reloads all fields; invalid dates are dropped.
-- [ ] `fc_modules()` returns 3 groups for the TKBT example in task 06.
-- [ ] No PHP notices.
+- [x] `/pelatihan/` and a single pelatihan URL resolve (no 404) after theme activation.
+- [x] Meta box saves and reloads all fields; invalid dates are dropped.
+- [x] `fc_modules()` returns 3 groups for the TKBT example in task 06.
+- [x] No PHP notices.
 
 ## Log
+- 2026-12-08 dispatcher: started
+- 2026-12-08 dispatcher: done. CPT, 3 taxonomies, meta box and getters. For task 07: GET params named like the taxonomies filter the main query automatically; fc_term() returns "&amp;" encoded names.
