@@ -329,27 +329,3 @@
   form.querySelector('.register__progress').hidden = false;
   render();
 })();
-
-/*
- * training-card: during a page transition only the thumbnail and title of the card
- * being opened (or returned from) keep their view-transition-name. A named element is
- * lifted out of the page, which would cover the badge and leave it behind the slide.
- */
-(() => {
-  'use strict';
-
-  const keepOnly = (url) => {
-    document.querySelectorAll('.training-card__img, .training-card__title').forEach((el) => {
-      el.dataset.transitionName ||= el.style.viewTransitionName;
-      const paired = el.closest('a').href === url?.split('#')[0];
-      el.style.viewTransitionName = paired ? el.dataset.transitionName : 'none';
-    });
-  };
-
-  window.addEventListener('pageswap', (event) => {
-    if (event.viewTransition) keepOnly(event.activation?.entry.url);
-  });
-  window.addEventListener('pagereveal', (event) => {
-    if (event.viewTransition) keepOnly(window.navigation?.activation?.from?.url);
-  });
-})();

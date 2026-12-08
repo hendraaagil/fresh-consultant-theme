@@ -1,7 +1,7 @@
 ---
 id: "26"
 title: Fix pagereveal timing race in view transitions
-status: todo
+status: done
 agent: executor
 depends_on: []
 ---
@@ -28,8 +28,10 @@ Arriving on a list page by view transition, only the paired card morphs, every t
 
 ## Acceptance criteria
 
-- [ ] Reproduce first (CPU and network throttling), then show it no longer happens over at least 20 detail → list navigations under the same throttling.
-- [ ] List → detail and related card → detail still morph image and title.
-- [ ] No console errors.
+- [x] Reproduce first (CPU and network throttling), then show it no longer happens over at least 20 detail → list navigations under the same throttling.
+- [x] List → detail and related card → detail still morph image and title.
+- [x] No console errors.
 
 ## Log
+- 2026-12-08 dispatcher: started
+- 2026-12-08 dispatcher: done. Transition listeners moved to an inline head script and first paint waits for #fc-parsed (rel="expect"); throttled detail to list went from 25/25 failing (executor) to 0/20 on rerun.

@@ -237,6 +237,10 @@ file loses to a later one at equal specificity.
 | Form errors     | Field border turns red, message slides in, field shakes once; first invalid field receives focus.                                                                                                                                                                                                                                                                                                 |
 | Submit          | Button shows spinner (`btn--loading`), success panel scales in with check icon.                                                                                                                                                                                                                                                                                                                   |
 
+Page transition timing: `pagereveal` fires at the first rendering opportunity, so its listener (with the `pageswap` one,
+which keeps only the paired card named) is an inline parser-blocking script in `<head>` (`fc_transition_script()`), the
+one exception to "all JS in `main.js`". `<link rel="expect" href="#fc-parsed">` (marker printed in `wp_footer`) holds the first frame until the cards are parsed.
+
 All motion is disabled under `prefers-reduced-motion: reduce`.
 
 ---

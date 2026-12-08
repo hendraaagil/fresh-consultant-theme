@@ -64,6 +64,7 @@ function fc_assets() {
 			'in_footer' => false,
 		)
 	);
+	wp_add_inline_script( 'fc-main', fc_transition_script(), 'before' );
 	wp_localize_script(
 		'fc-main',
 		'fcData',
@@ -78,6 +79,52 @@ function fc_assets() {
 	);
 }
 add_action( 'wp_enqueue_scripts', 'fc_assets' );
+
+/**
+ * Printed parser-blocking in <head>, not part of main.js: `pagereveal` fires at the first
+ * rendering opportunity, which can come before deferred scripts run.
+ */
+function fc_transition_script() {
+	return <<<'JS'
+/*
+ * training-card: during a page transition only the thumbnail and title of the card
+ * being opened (or returned from) keep their view-transition-name. A named element is
+ * lifted out of the page, which would cover the badge and leave it behind the slide.
+ */
+(() => {
+  'use strict';
+
+  const keepOnly = (url) => {
+    document.querySelectorAll('.training-card__img, .training-card__title').forEach((el) => {
+      el.dataset.transitionName ||= el.style.viewTransitionName;
+      const paired = el.closest('a').href === url?.split('#')[0];
+      el.style.viewTransitionName = paired ? el.dataset.transitionName : 'none';
+    });
+  };
+
+  window.addEventListener('pageswap', (event) => {
+    if (event.viewTransition) keepOnly(event.activation?.entry.url);
+  });
+  window.addEventListener('pagereveal', (event) => {
+    if (event.viewTransition) keepOnly(window.navigation?.activation?.from?.url);
+  });
+})();
+JS;
+}
+
+/*
+ * Hold the first frame until the whole page content is parsed, or the transition can miss the
+ * paired card. The target is a marker after <main>: Chrome unblocks on a target's start tag.
+ */
+function fc_transition_expect() {
+	echo '<link rel="expect" href="#fc-parsed" blocking="render" media="(prefers-reduced-motion: no-preference)">' . "\n";
+}
+add_action( 'wp_head', 'fc_transition_expect' );
+
+function fc_transition_marker() {
+	echo '<span id="fc-parsed" hidden></span>' . "\n";
+}
+add_action( 'wp_footer', 'fc_transition_marker', 1 );
 
 function fc_resource_hints( $urls, $relation_type ) {
 	if ( 'preconnect' === $relation_type ) {
