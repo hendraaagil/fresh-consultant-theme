@@ -1,7 +1,5 @@
 # Fresh Consultant Theme
 
-Classic WordPress theme for PT Fresh Galang Mandiri. No build step, no plugins.
-
 ## Local install (wp-env)
 
 Requires [Docker](https://www.docker.com/products/docker-desktop/) (running) and Node.js 22.13+.
@@ -50,6 +48,23 @@ Or on GitHub: Releases > Draft a new release > create a new tag > Publish releas
 The **Release** workflow attaches `fresh-consultant-theme-<version>.zip` to that tag's release on the repository's Releases page, usually within a minute (follow it under Actions). The version in the zip's `style.css` comes from the tag; the repository file is not changed.
 
 To install, download that zip (not "Source code"), then in wp-admin go to Appearance > Themes > Add New Theme > Upload Theme, install and activate. Then set permalinks to **Post name** and note the demo content warning above.
+
+## Roles
+
+**My role**
+
+- Provided the page designs (`.design/`) and requirements: classic theme, mobile responsive, BEM, wp-env, animations and view transitions, clear form validation feedback.
+- Made the decisions: content model, where form submissions go, form steps, image source, agent setup and git workflow.
+- Reviewed the architecture and task breakdown before they were committed.
+- Tested the result manually and gave feedback, which became new tasks.
+
+**AI role (Claude Code)**
+
+- Wrote the architecture document and broke it into tasks (`.docs/`).
+- Implemented the tasks through two Sonnet agents (`.claude/agents/`):
+  - **dispatcher**: picks a task, checks dependencies, verifies the result, updates status and commits.
+  - **executor**: implements one task and reports how each acceptance criterion was checked.
+- Extracted the image assets from the design mockups.
 
 ## Docs
 
