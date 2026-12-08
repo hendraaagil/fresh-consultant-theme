@@ -803,6 +803,7 @@ button {
   position: sticky;
   top: 0;
   z-index: 100;
+  view-transition-name: site-header;
   background: var(--header-bg);
   color: var(--header-fg);
   transition:
@@ -1846,6 +1847,11 @@ textarea.form__control:not([rows="1"]) {
   margin-top: 0;
 }
 
+/* Leaving or entering the page, the step moves with the rest of it. */
+:root:active-view-transition-type(page) .register__step {
+  view-transition-name: none;
+}
+
 ::view-transition-old(register-step) {
   animation-duration: var(--dur-fast);
 }
@@ -2373,6 +2379,72 @@ textarea.form__control:not([rows="1"]) {
 }
 
 /* ==========================================================================
+   Page transitions (cross-document View Transitions)
+   Type "page" keeps these off the same-document step change of the Kontak form.
+   ========================================================================== */
+
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+    types: page;
+  }
+}
+
+.training-card__img,
+.training-hero__img {
+  view-transition-class: pelatihan;
+}
+
+/* The morphing image passes under the header. */
+::view-transition-group(site-header) {
+  z-index: 1;
+}
+
+:root:active-view-transition-type(page)::view-transition-group(*),
+:root:active-view-transition-type(page)::view-transition-old(*),
+:root:active-view-transition-type(page)::view-transition-new(*) {
+  animation-duration: var(--dur-slow);
+  animation-timing-function: var(--ease);
+}
+
+/* plus-lighter: areas that do not change stay solid while the two fade. */
+:root:active-view-transition-type(page)::view-transition-old(root) {
+  mix-blend-mode: plus-lighter;
+  animation: page-out var(--dur-slow) var(--ease) both;
+}
+
+:root:active-view-transition-type(page)::view-transition-new(root) {
+  mix-blend-mode: plus-lighter;
+  animation: page-in var(--dur-slow) var(--ease) both;
+}
+
+/* Square thumbnail <-> 41:30 hero: crop instead of stretching. */
+::view-transition-group(.pelatihan) {
+  overflow: clip;
+  border-radius: var(--radius-md);
+}
+
+::view-transition-old(.pelatihan),
+::view-transition-new(.pelatihan) {
+  height: 100%;
+  object-fit: cover;
+}
+
+@keyframes page-out {
+  to {
+    opacity: 0;
+    transform: translateY(calc(-1 * var(--space-3)));
+  }
+}
+
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(var(--space-3));
+  }
+}
+
+/* ==========================================================================
    Reduced motion (keep last)
    ========================================================================== */
 
@@ -2381,6 +2453,7 @@ textarea.form__control:not([rows="1"]) {
   *::before,
   *::after {
     animation-duration: .01ms !important;
+    animation-delay: 0s !important;
     animation-iteration-count: 1 !important;
     transition-duration: .01ms !important;
     transition-delay: 0s !important;

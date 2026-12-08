@@ -80,6 +80,16 @@
   });
 
   desktop.addEventListener('change', () => setMenu(false));
+
+  // search-popover: close it before a page transition captures the page. Its backdrop
+  // does not cover the separately captured header, which would light up on its own.
+  window.addEventListener('pageswap', (event) => {
+    const popover = event.viewTransition && document.querySelector('.search-popover:popover-open');
+    if (!popover) return;
+    popover.style.transition = 'none';
+    popover.hidePopover();
+    popover.style.transition = '';
+  });
 })();
 
 /* filter-bar: submit as soon as a select changes */
@@ -318,4 +328,28 @@
   root.classList.add('register--steps');
   form.querySelector('.register__progress').hidden = false;
   render();
+})();
+
+/*
+ * training-card: during a page transition only the thumbnail of the card being
+ * opened (or returned from) keeps its view-transition-name. A named image is
+ * lifted out of the page, which would cover its badge and leave it behind the slide.
+ */
+(() => {
+  'use strict';
+
+  const keepOnly = (url) => {
+    document.querySelectorAll('.training-card__img').forEach((img) => {
+      img.dataset.transitionName ||= img.style.viewTransitionName;
+      const paired = img.closest('a').href === url?.split('#')[0];
+      img.style.viewTransitionName = paired ? img.dataset.transitionName : 'none';
+    });
+  };
+
+  window.addEventListener('pageswap', (event) => {
+    if (event.viewTransition) keepOnly(event.activation?.entry.url);
+  });
+  window.addEventListener('pagereveal', (event) => {
+    if (event.viewTransition) keepOnly(window.navigation?.activation?.from?.url);
+  });
 })();
