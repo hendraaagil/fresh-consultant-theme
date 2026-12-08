@@ -1,7 +1,7 @@
 ---
 id: "19"
 title: Set local site language to Indonesian
-status: todo
+status: done
 agent: executor
 depends_on: []
 ---
@@ -23,8 +23,10 @@ The wp-env site runs in `id_ID`, so WordPress core titles and strings are Indone
 
 ## Acceptance criteria
 
-- [ ] After `npm start`, `npm run wp -- option get WPLANG` returns `id_ID`.
-- [ ] The 404 and search page `<title>` are in Indonesian.
-- [ ] Running `npm start` a second time succeeds without errors.
+- [x] After `npm start`, `npm run wp -- option get WPLANG` returns `id_ID`.
+- [x] The 404 and search page `<title>` are in Indonesian.
+- [x] Running `npm start` a second time succeeds without errors.
 
 ## Log
+- 2026-12-08 dispatcher: started
+- 2026-12-08 dispatcher: done. afterStart installs and activates id_ID; README notes network need.

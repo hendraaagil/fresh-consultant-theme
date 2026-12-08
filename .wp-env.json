@@ -8,6 +8,6 @@
     "WP_DEBUG": true
   },
   "lifecycleScripts": {
-    "afterStart": "wp-env run cli wp theme activate fresh-consultant-theme && wp-env run cli wp rewrite structure \"/%postname%/\" --hard"
+    "afterStart": "wp-env run cli wp theme activate fresh-consultant-theme && wp-env run cli wp rewrite structure \"/%postname%/\" --hard && wp-env run cli wp language core install id_ID --activate"
   }
 }
