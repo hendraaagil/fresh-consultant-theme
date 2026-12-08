@@ -12,7 +12,7 @@ npm start
 ```
 
 Open http://localhost:8888 (admin: http://localhost:8888/wp-admin, `admin` / `password`).
-The theme is activated, permalinks are set, demo content is seeded and the site language is set to Indonesian (`id_ID`) automatically.
+The theme is activated, permalinks are set, demo content is seeded, the site language is set to Indonesian (`id_ID`) and the site name is set to "Fresh Consultant" (local environment only) automatically.
 The first start needs network access to download the language pack.
 
 | Command                   | Does                                          |

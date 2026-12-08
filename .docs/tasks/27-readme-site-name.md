@@ -1,7 +1,7 @@
 ---
 id: "27"
 title: Mention site name step in README
-status: todo
+status: done
 agent: executor
 depends_on: []
 ---
@@ -21,6 +21,8 @@ README "Local install" lists everything `npm start` sets up.
 
 ## Acceptance criteria
 
-- [ ] README (and §1) match the `afterStart` script in `.wp-env.json`.
+- [x] README (and §1) match the `afterStart` script in `.wp-env.json`.
 
 ## Log
+- 2026-12-08 dispatcher: started
+- 2026-12-08 dispatcher: done. README Local install mentions the site name step; architecture §1 already did.
