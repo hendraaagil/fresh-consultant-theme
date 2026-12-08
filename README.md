@@ -23,7 +23,7 @@ The first start needs network access to download the language pack.
 
 Requires PHP 8.2+.
 
-**Release zip (recommended):** download and upload it as described under [Release](#release).
+**Release zip (recommended):** download it from the [Releases page](https://github.com/hendraaagil/fresh-consultant-theme/releases) and upload it as described under [Release](#release).
 
 **Or copy the folder:**
 
@@ -45,7 +45,7 @@ git tag v1.0.1 && git push origin v1.0.1
 
 Or on GitHub: Releases > Draft a new release > create a new tag > Publish release.
 
-The **Release** workflow attaches `fresh-consultant-theme-<version>.zip` to that tag's release on the repository's Releases page, usually within a minute (follow it under Actions). The version in the zip's `style.css` comes from the tag; the repository file is not changed.
+The **Release** workflow attaches `fresh-consultant-theme-<version>.zip` to that tag's release on the [Releases page](https://github.com/hendraaagil/fresh-consultant-theme/releases), usually within a minute (follow it under Actions). The version in the zip's `style.css` comes from the tag; the repository file is not changed.
 
 To install, download that zip (not "Source code"), then in wp-admin go to Appearance > Themes > Add New Theme > Upload Theme, install and activate. Then set permalinks to **Post name** and note the demo content warning above.
 
