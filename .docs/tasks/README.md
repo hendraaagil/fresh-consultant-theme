@@ -1,0 +1,48 @@
+# Tasks
+
+Breakdown of [`../architecture.md`](../architecture.md) into ordered, independently verifiable tasks.
+One file per task: `NN-slug.md`.
+
+## Workflow
+
+```bash
+claude --agent dispatcher
+> work on task 03          # or: "work on next task", "status"
+```
+
+The **dispatcher** (`.claude/agents/dispatcher.md`) picks the task, checks dependencies, hands it to the
+**executor** (`.claude/agents/executor.md`), verifies the result against the acceptance criteria, updates the
+task status and commits on the current branch. Both agents run on Sonnet.
+
+## Task file format
+
+```markdown
+---
+id: "03"
+title: Header, navigation & footer
+status: todo            # todo | in-progress | done | blocked
+agent: executor         # agent doing the work
+depends_on: ["01", "02"]
+---
+## Goal / ## Scope / ## Requirements / ## Acceptance criteria / ## Log
+```
+
+- Only the dispatcher changes `status` and writes to `## Log`.
+- `blocked` must come with a Log line saying why.
+- A task is `done` only when every acceptance criterion is checked (`- [x]`).
+- QA is manual by the user after all tasks are done; revisions become new tasks (`11-…`, `12-…`) in the same format.
+
+## Order
+
+| ID | Task | Depends on |
+| --- | --- | --- |
+| 01 | Project scaffold, design tokens & base styles | — |
+| 02 | Image assets from mockups | — |
+| 03 | Header, navigation & footer | 01, 02 |
+| 04 | Pelatihan content model | 01 |
+| 05 | Forms: schema, handler & validation | 01 |
+| 06 | Demo content seeder | 03, 04 |
+| 07 | Pelatihan archive page (Design 1.1) | 03, 04, 06 |
+| 08 | Pelatihan detail page (Design 1.2) | 05, 07 |
+| 09 | Kontak multi-step page (Design 1.3) | 03, 05, 06 |
+| 10 | View transitions & motion polish | 07, 08, 09 |
