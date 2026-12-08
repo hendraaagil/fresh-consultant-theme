@@ -32,7 +32,23 @@ function fc_assets() {
 
 	// Version must be null: a ?ver= arg would collapse the repeated `family` parameters.
 	wp_enqueue_style( 'fc-fonts', 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@500;600;700&display=swap', array(), null );
-	wp_enqueue_style( 'fc-style', get_stylesheet_uri(), array( 'fc-fonts' ), (string) filemtime( $dir . '/style.css' ) );
+
+	// style.css only holds the theme header and is not enqueued. Each file depends on the previous one: order matters.
+	$styles = array( 'base', 'layout', 'components', 'motion' );
+	if ( is_post_type_archive( 'pelatihan' ) ) {
+		$styles[] = 'archive';
+	} elseif ( is_singular( 'pelatihan' ) ) {
+		$styles[] = 'single-pelatihan';
+	} elseif ( is_page( 'kontak' ) ) {
+		$styles[] = 'kontak';
+	}
+	$previous = 'fc-fonts';
+	foreach ( $styles as $name ) {
+		$path = "/assets/css/{$name}.css";
+		wp_enqueue_style( "fc-{$name}", $uri . $path, array( $previous ), (string) filemtime( $dir . $path ) );
+		$previous = "fc-{$name}";
+	}
+
 	wp_enqueue_script(
 		'fc-main',
 		$uri . '/assets/js/main.js',

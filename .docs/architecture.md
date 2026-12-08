@@ -40,7 +40,7 @@ the theme folder name (`fresh-consultant-theme`).
 
 ## 2. Design tokens
 
-All tokens live as CSS custom properties on `:root` at the top of `style.css`. Values were sampled from the mockups.
+All tokens live as CSS custom properties on `:root` at the top of `assets/css/base.css`. Values were sampled from the mockups.
 
 ### 2.1 Color
 
@@ -114,7 +114,7 @@ Inputs and buttons are pill-shaped (`--radius-pill`), cards `--radius-md`, large
 fresh-consultant-theme/
 ├── .wp-env.json             wp-env config (theme = repo root)
 ├── package.json             npm scripts for wp-env
-├── style.css                Theme header + ALL CSS (tokens → base → blocks)
+├── style.css                Theme header only (no rules, not enqueued)
 ├── functions.php            Setup, enqueue, menus (BEM filters), icons, helpers
 ├── inc/
 │   ├── pelatihan.php        CPT + taxonomies + meta box + getters
@@ -128,6 +128,14 @@ fresh-consultant-theme/
 ├── template-parts/
 │   └── card-pelatihan.php   Training card (list, related)
 └── assets/
+    ├── css/
+    │   ├── base.css             Tokens, reset, container, btn, icon, section, prose, reduced motion
+    │   ├── layout.css           site-header, nav, search-popover, site-footer
+    │   ├── components.css       card-grid, training-card, pagination, form
+    │   ├── motion.css           Cross-document view transitions
+    │   ├── archive.css          page-hero, filter-bar (pelatihan list only)
+    │   ├── single-pelatihan.css Detail-only blocks, incl. form-card
+    │   └── kontak.css           register (Kontak only)
     ├── js/main.js           All interactivity (no deps)
     └── img/                 Assets cropped from the mockups
 ```
@@ -172,6 +180,10 @@ an email is sent to the site admin via `wp_mail()`. Storing first means nothing 
 
 Naming: `block__element--modifier`, one block per component, no nesting of blocks in selectors (max specificity: one class + state).
 JS hooks use the same BEM classes or `data-*` attributes; state is expressed with modifier classes or ARIA attributes (`aria-expanded`, `aria-invalid`, `aria-current`).
+
+All CSS goes in `assets/css/`, one file per block (§3). `base` → `layout` → `components` → `motion` load on every page,
+then at most one page file. Overrides of a block (media queries, reduced motion) go in that block's file, because an
+earlier file loses to a later one at equal specificity.
 
 | Block                                                                   | Where            | Notes                                                                                                                                                                                 |
 | ----------------------------------------------------------------------- | ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |

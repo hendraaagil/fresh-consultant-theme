@@ -15,7 +15,7 @@ You implement one task of the Fresh Consultant classic WordPress theme. The disp
 ## Conventions
 
 - Classic theme. Vanilla PHP 8.2, CSS and JS. No build step, no npm runtime dependencies, no plugins.
-- All CSS goes in `style.css`, all JS in `assets/js/main.js`. Keep the order inside each file grouped by BEM block.
+- All CSS goes in `assets/css/` (one file per BEM block, layout in architecture §3; `style.css` is the theme header only), all JS in `assets/js/main.js`. Keep the order inside each file grouped by BEM block.
 - **BEM** for every theme class: `block__element--modifier`. State goes in modifiers or ARIA attributes. Selectors use at most one class plus a state.
 - Use the design tokens (`var(--color-*)`, `--fs-*`, `--space-*`, `--radius-*`, `--shadow-*`, `--dur*`, `--ease`). No hard-coded colors outside `:root`.
 - Mobile-first, `min-width` breakpoints from architecture §2.4. Nothing may overflow horizontally at 375px.

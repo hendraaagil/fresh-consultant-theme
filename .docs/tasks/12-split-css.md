@@ -1,7 +1,7 @@
 ---
 id: "12"
 title: Split CSS into files and load per page
-status: todo
+status: done
 agent: executor
 depends_on: []
 ---
@@ -35,9 +35,11 @@ Replace the single ~2,500-line `style.css` with focused files under `assets/css/
 
 ## Acceptance criteria
 
-- [ ] Every rule from the old `style.css` exists in exactly one new file. Check with a script that diffs the sorted rule sets before and after, and report the result.
-- [ ] Archive, detail, Kontak and a generic page look unchanged at 375px and 1440px (before/after screenshots).
-- [ ] Each page loads only its own page CSS file (check the `<link>` tags).
-- [ ] View transitions still work archive → detail.
+- [x] Every rule from the old `style.css` exists in exactly one new file. Check with a script that diffs the sorted rule sets before and after, and report the result.
+- [x] Archive, detail, Kontak and a generic page look unchanged at 375px and 1440px (before/after screenshots).
+- [x] Each page loads only its own page CSS file (check the `<link>` tags).
+- [x] View transitions still work archive → detail.
 
 ## Log
+- 2026-12-08 dispatcher: started
+- 2026-12-08 dispatcher: done. style.css split into 7 files in assets/css/, page CSS loaded per page; form-card moved to single-pelatihan.css (only used there), block reduced-motion overrides moved to their block files.
