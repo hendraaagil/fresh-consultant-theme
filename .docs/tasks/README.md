@@ -55,3 +55,5 @@ depends_on: ["01", "02"]
 | 17 | Fix transparent header on pelatihan search results | — |
 | 18 | Add 404 and search files to architecture doc | — |
 | 19 | Set local site language to Indonesian | — |
+| 20 | Update install docs (language step, release zip) | — |
+| 21 | Set local site name | — |
