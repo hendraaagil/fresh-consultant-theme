@@ -21,8 +21,9 @@ npm stop
 npm run reset        # wipe the database and start again
 ```
 
-`.wp-env.json` maps the repo root as a theme. The `afterStart` lifecycle script activates the theme and sets
-pretty permalinks (`/%postname%/`). On first page load after activation the theme seeds demo content (see §7).
+`.wp-env.json` maps the repo root as a theme. The `afterStart` lifecycle script activates the theme, sets
+pretty permalinks (`/%postname%/`), installs and activates the `id_ID` language (the first start needs network access)
+and sets the site name to "Fresh Consultant". On first page load after activation the theme seeds demo content (see §8).
 
 | URL                  | Screen                   |
 | -------------------- | ------------------------ |

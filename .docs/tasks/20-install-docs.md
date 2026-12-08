@@ -1,7 +1,7 @@
 ---
 id: "20"
 title: Update install docs (language step, release zip)
-status: todo
+status: done
 agent: executor
 depends_on: []
 ---
@@ -23,7 +23,9 @@ Architecture §1 and README describe how the site is actually started and instal
 
 ## Acceptance criteria
 
-- [ ] §1 matches the `afterStart` script in `.wp-env.json` and points to §8.
-- [ ] README install section points to the release zip, with no duplicated instructions.
+- [x] §1 matches the `afterStart` script in `.wp-env.json` and points to §8.
+- [x] README install section points to the release zip, with no duplicated instructions.
 
 ## Log
+- 2026-12-08 dispatcher: started
+- 2026-12-08 dispatcher: done. Architecture §1 matches afterStart and points to §8; README lists release zip first.

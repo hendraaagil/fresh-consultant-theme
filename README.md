@@ -25,6 +25,10 @@ The first start needs network access to download the language pack.
 
 Requires PHP 8.2+.
 
+**Release zip (recommended):** download and upload it as described under [Release](#release).
+
+**Or copy the folder:**
+
 1. Copy this folder to `wp-content/themes/fresh-consultant-theme`, without `node_modules`, `.git`, `.claude`, `.design` and `.docs`.
 2. Activate **Fresh Consultant** under Appearance > Themes.
 3. Under Settings > Permalinks, choose **Post name**.
