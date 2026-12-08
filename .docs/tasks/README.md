@@ -52,3 +52,6 @@ depends_on: ["01", "02"]
 | 14 | Make theme strings translatable | 11, 13 |
 | 15 | Theme screenshot | 13 |
 | 16 | GitHub Action to release an installable theme zip on tag | 11, 12, 14, 15 |
+| 17 | Fix transparent header on pelatihan search results | — |
+| 18 | Add 404 and search files to architecture doc | — |
+| 19 | Set local site language to Indonesian | — |
