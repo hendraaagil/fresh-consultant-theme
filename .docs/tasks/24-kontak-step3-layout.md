@@ -1,7 +1,7 @@
 ---
 id: "24"
 title: Reorder Kontak step 3 fields
-status: todo
+status: done
 agent: executor
 depends_on: []
 ---
@@ -22,8 +22,10 @@ Step 3 on `/kontak/` reads: **Metode | Rencana Tanggal** in one row, then **Loka
 
 ## Acceptance criteria
 
-- [ ] At 1440px step 3 shows the layout above; at 375px the order is Metode, Rencana Tanggal, Lokasi, Pesan.
-- [ ] A full submission still stores all fields.
-- [ ] §7.2 lists the new order.
+- [x] At 1440px step 3 shows the layout above; at 375px the order is Metode, Rencana Tanggal, Lokasi, Pesan.
+- [x] A full submission still stores all fields.
+- [x] §7.2 lists the new order.
 
 ## Log
+- 2026-12-08 dispatcher: started
+- 2026-12-08 dispatcher: done. Step 3 order is Metode, Rencana Tanggal, wide Lokasi, Pesan; architecture §7.2 updated.

@@ -78,8 +78,8 @@ function fc_form_schema( $form ): array {
 			'email'      => $field( __( 'Email', 'fresh-consultant-theme' ), 'email', __( 'Masukkan email Anda', 'fresh-consultant-theme' ), $step( 2, $email ) ),
 			'hp'         => $field( __( 'No HP', 'fresh-consultant-theme' ), 'tel', __( 'Masukkan nomor HP Anda', 'fresh-consultant-theme' ), $step( 2, $phone ) ),
 			'metode'     => $field( __( 'Metode', 'fresh-consultant-theme' ), 'select', __( 'Pilih metode', 'fresh-consultant-theme' ), $step( 3, array( 'options' => $methods ) ) ),
-			'lokasi'     => $field( __( 'Lokasi', 'fresh-consultant-theme' ), 'text', __( 'Masukkan lokasi pelatihan', 'fresh-consultant-theme' ), $step( 3 ) ),
 			'tanggal'    => $field( __( 'Rencana Tanggal', 'fresh-consultant-theme' ), 'date', '', $step( 3, array( 'min' => current_time( 'Y-m-d' ) ) ) ),
+			'lokasi'     => $field( __( 'Lokasi', 'fresh-consultant-theme' ), 'text', __( 'Masukkan lokasi pelatihan', 'fresh-consultant-theme' ), $step( 3, $wide ) ),
 			'pesan'      => $field(
 				_x( 'Pesan', 'form field label', 'fresh-consultant-theme' ),
 				'textarea',

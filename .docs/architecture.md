@@ -256,7 +256,7 @@ Nama Lengkap\*, Nama Perusahaan\*, Email\*, No Hp\*, Judul Pelatihan\* (prefille
 | ---- | ----------------------------------------- | -------------------------------------------------------------------------------------------------- |
 | 1    | Informasi Pelatihan (Kebutuhan Pelatihan) | Judul Pelatihan, Jumlah Peserta (1–1000), Nama Perusahaan\*                                        |
 | 2    | Kontak Person (Data Kontak)               | Nama Lengkap\*, Jabatan, Email\*, No HP\*                                                          |
-| 3    | Detail Kebutuhan (Detail & Kirim)         | Metode (Online / Tatap Muka / In-House), Lokasi, Rencana Tanggal (≥ today), Pesan\* (min 10 chars) |
+| 3    | Detail Kebutuhan (Detail & Kirim)         | Metode (Online / Tatap Muka / In-House), Rencana Tanggal (≥ today), Lokasi, Pesan\* (min 10 chars) |
 
 "Selanjutnya" validates only the current step; "Kembali" never validates. Without JS all steps render at once and the form still submits.
 
