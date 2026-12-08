@@ -186,7 +186,8 @@ function fc_date_id( $start, $end = '' ) {
 
 /** Transparent header over the hero (site-header--overlay). */
 function fc_body_class( $classes ) {
-	if ( is_post_type_archive( 'pelatihan' ) ) {
+	// A pelatihan search is also a post type archive, but renders search.php without a hero.
+	if ( is_post_type_archive( 'pelatihan' ) && ! is_search() ) {
 		$classes[] = 'has-hero';
 	}
 	return $classes;

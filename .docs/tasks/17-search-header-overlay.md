@@ -1,7 +1,7 @@
 ---
 id: "17"
 title: Fix transparent header on pelatihan search results
-status: todo
+status: done
 agent: executor
 depends_on: []
 ---
@@ -21,7 +21,9 @@ depends_on: []
 
 ## Acceptance criteria
 
-- [ ] `/?s=k3&post_type=pelatihan` has no `has-hero` body class and the header is readable.
-- [ ] `/pelatihan/` (with and without filters) still has the overlay header.
+- [x] `/?s=k3&post_type=pelatihan` has no `has-hero` body class and the header is readable.
+- [x] `/pelatihan/` (with and without filters) still has the overlay header.
 
 ## Log
+- 2026-12-08 dispatcher: started
+- 2026-12-08 dispatcher: done. fc_body_class() skips has-hero on pelatihan search.
