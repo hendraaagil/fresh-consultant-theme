@@ -35,7 +35,10 @@ function fc_assets() {
 
 	// style.css only holds the theme header and is not enqueued. Each file depends on the previous one: order matters.
 	$styles = array( 'base', 'layout', 'components', 'motion' );
-	if ( is_post_type_archive( 'pelatihan' ) ) {
+	// 404/search come first: a search can also be a post type archive. searchform.php uses filter-bar from archive.css.
+	if ( is_404() || is_search() ) {
+		array_push( $styles, 'archive', 'utility-pages' );
+	} elseif ( is_post_type_archive( 'pelatihan' ) ) {
 		$styles[] = 'archive';
 	} elseif ( is_singular( 'pelatihan' ) ) {
 		$styles[] = 'single-pelatihan';

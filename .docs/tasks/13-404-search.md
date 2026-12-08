@@ -1,7 +1,7 @@
 ---
 id: "13"
 title: 404 and search results templates
-status: todo
+status: done
 agent: executor
 depends_on: ["12"]
 ---
@@ -29,9 +29,11 @@ Dedicated `404.php` and `search.php` in the theme's visual language instead of t
 
 ## Acceptance criteria
 
-- [ ] `/halaman-tidak-ada/` shows the 404 page with HTTP status 404.
-- [ ] `/?s=k3` shows pelatihan cards; `/?s=kontak` shows the page in the list; `/?s=zzzz` shows the empty state.
-- [ ] Pagination works on search with more than 10 results.
-- [ ] Only BEM classes; tokens only; no console or PHP errors.
+- [x] `/halaman-tidak-ada/` shows the 404 page with HTTP status 404.
+- [x] `/?s=k3` shows pelatihan cards; `/?s=kontak` shows the page in the list; `/?s=zzzz` shows the empty state.
+- [x] Pagination works on search with more than 10 results.
+- [x] Only BEM classes; tokens only; no console or PHP errors.
 
 ## Log
+- 2026-12-08 dispatcher: started
+- 2026-12-08 dispatcher: done. Added 404.php, search.php, searchform.php and utility-pages.css; 404/search also load archive.css to reuse filter-bar. Open: has-hero still applies on ?s=&post_type=pelatihan; architecture.md does not list the new files.
